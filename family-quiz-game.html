@@ -134,6 +134,8 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .roundcard .rk{font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:.1em;text-transform:uppercase}
 .roundcard .rn{font-family:var(--display);font-weight:700;font-size:clamp(5rem, 28vw, 7.5rem);line-height:.95}
 .roundcard .of{font-family:var(--display);font-weight:600;font-size:1.3rem}
+.roundcard .topic{margin-top:14px;background:var(--c);color:var(--ci);border:3px solid var(--ci);border-radius:999px;padding:8px 20px;font-family:var(--display);font-weight:700;font-size:1.45rem;display:inline-flex;align-items:center;gap:10px}
+.roundcard .topic .i{font-size:1.7rem;line-height:1}
 .roundcard .upnext{margin-top:12px;background:var(--card);border-radius:999px;padding:8px 18px;font-family:var(--display);font-weight:600;font-size:1.15rem;display:inline-flex;align-items:center;gap:8px}
 .roundcard .upnext .a{font-size:1.6rem;line-height:1}
 .dots{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:10px}
@@ -716,6 +718,17 @@ const BANK_COUNT=Object.values(BANK).reduce((a,x)=>a+x.length,0)+FLAGS.length;
 
 let seen=new Set(store.get("pr_seen_v1",[]));
 const saveSeen=()=>store.set("pr_seen_v1",[...seen].slice(-4000));
+/* How many written questions (and flags) this phone has had, overall and per topic. Generated sums, clocks and shapes
+   never run out, so they aren't counted. A topic's count can drop: when every question near a level has been seen,
+   that group is put back in the pot. */
+function seenStats(){
+  const by={};
+  for(const c in CATS){const pool=(POOLS[c]||[]).concat(c==="geo"?FLAGPOOL:[]);by[c]={total:pool.length,had:pool.filter(q=>seen.has(q.id)).length};}
+  const had=Object.values(by).reduce((a,x)=>a+x.had,0);
+  return {had,total:BANK_COUNT,by};
+}
+/* Topics with few unseen questions left: under 10, or under a fifth of the topic. */
+const lowTopics=st=>Object.keys(CATS).filter(c=>{const x=st.by[c],left=x.total-x.had;return x.total&&x.had&&(left<10||left<x.total/5);});
 
 /* Pick the closest-difficulty unseen question from a pool */
 function pickFrom(pool,target,used){
@@ -928,17 +941,31 @@ function startGame(){
   if(!players.length){ui.error="Add at least one player's name to start.";render();return;}
   if(!setup.cats.length){ui.error="Pick at least one topic.";render();return;}
   ui.error=""; ui.pickFor=null;
-  state={players:players.map(p=>({...p,score:0,r:startRating(p.age),streak:0,best:0,answered:0,lastCat:null})),
+  state={players:players.map(p=>({...p,score:0,r:startRating(p.age),streak:0,best:0,answered:0})),
     total:players.length*setup.per,turn:0,used:[],q:null,mode:null,opts:[],phase:"ask",picked:null,screen:"play"};
   try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{});}catch(e){}
-  state.rounds=setup.per;
+  state.rounds=setup.per; state.roundCats=planTopics(setup.cats,state.rounds);
   showRound();
 }
 
+/* Each round has one topic, so every player gets a question on the same thing.
+   Topics are shuffled and all used once before any repeats, and a topic never comes up twice in a row. */
+function planTopics(cats,rounds){
+  const out=[];
+  while(out.length<rounds){
+    const deck=shuffle(cats);
+    if(deck.length>1&&deck[0]===out[out.length-1]) deck.push(deck.shift());
+    out.push(...deck);
+  }
+  return out.slice(0,rounds);
+}
+/* The current round's topic. Falls back to a random chosen topic for games saved before rounds had topics. */
+const roundCat=()=>{ if(!state.roundCats) state.roundCats=planTopics(setup.cats.length?setup.cats:Object.keys(CATS),state.rounds||setup.per);
+  return state.roundCats[state.round-1]||state.roundCats[0]; };
+
 function nextQuestion(first,prefix,delay){
   const p=cur(), used=new Set(state.used);
-  const cats=setup.cats.length>1?setup.cats.filter(c=>c!==p.lastCat):setup.cats;
-  const cat=pick(cats); p.lastCat=cat;
+  const cat=roundCat();
   const target=clamp(p.r+(Math.random()-.5)*.9,1,5), lvl=Math.round(target);
   let q=null;
   if(cat==="mat"){const x=Math.random(); if(x<.42) q=genArith(lvl); else if(x<.62) q=genClock(lvl); else if(x<.72) q=genShape(lvl);}
@@ -957,7 +984,6 @@ function nextQuestion(first,prefix,delay){
 const LINES={
   turn:["{name}, you're up next.","Over to you, {name}!","Your turn, {name}!","Here's one for you, {name}.","Next up, it's {name}!",
     "Ready, {name}? Here we go.","{name}, this one's all yours.","Right then, {name}, let's see what you know.","Okay {name}, put your thinking cap on."],
-  cat:["{cat}.","This one's {cat}.","Time for some {cat}.","It's a {cat} question.","Let's have some {cat}."],
   look:["Have a look at the picture.","Take a good look at this.","Look closely."],
   options:["Is it {list}?","Your choices are {list}.","Is it {list}? Have a think."],
   right:["Correct! Well done, {name}.","Yes! Brilliant, {name}!","That's right! Nice one.","Spot on, {name}!","Smashed it!","Ooh, very good!",
@@ -972,6 +998,7 @@ const LINES={
   round1:["Round one! Let's get started.","Welcome to round one!","Here we go, round one!"],
   round:["Round {n}!","Here comes round {n}!","On to round {n}!","Get ready for round {n}!"],
   finalRound:["It's the final round!","Last round, everybody!","Here comes the final round!"],
+  roundTopic:["This round is all about {cat}.","This round's topic is {cat}.","It's {cat} this round.","Everyone gets a {cat} question this round."],
   half:["We're halfway there! Let's check the scores.","Halfway through! Here's how everyone's doing.","That's half the quiz done! Time for the scores."],
   leader:["{name} is in the lead with {pts}.","{name} is out in front with {pts}.","{name} is top of the table with {pts}."],
   level:["It's neck and neck! {name} are level on {pts}.","It's a tie at the top! {name} are on {pts} each."],
@@ -995,7 +1022,6 @@ function readQuestion(prefix,delay){
   if(prefix) parts.push(prefix);
   if(state.turn===state.total-1&&state.total>2) parts.push(line("last"));
   parts.push(line("turn",{name:p.name}));
-  parts.push(line("cat",{cat:CATS[q.cat].name}));
   if(q.e||q.svg) parts.push(line("look"));
   parts.push(q.say||q.q);
   if(state.mode==="mc") parts.push(line("options",{list:orList(state.opts)}));
@@ -1064,6 +1090,7 @@ function renderSetup(){
   </section>
   <section class="panel" aria-labelledby="h-topics">
     <h2 id="h-topics">Topics</h2>
+    <p class="note">Each round has one topic, so everyone gets a question on the same thing.</p>
     <div class="chips">${Object.entries(CATS).map(([k,c])=>`<button class="chip" data-a="cat" data-c="${k}" style="${catVars(k)}" aria-pressed="${setup.cats.includes(k)}"><span aria-hidden="true">${c.icon}</span>${c.name}</button>`).join("")}</div>
   </section>
   <section class="panel" aria-labelledby="h-len">
@@ -1077,8 +1104,20 @@ function renderSetup(){
   </section>
   ${ui.error?`<p class="err" role="alert">${esc(ui.error)}</p>`:""}
   <button class="btn btn-main" data-a="start">Start the quiz 🎉</button>
-  <p class="note" style="text-align:center">${BANK_COUNT} questions, plus endless sums, clocks and shapes. Questions you've had are kept back until you've seen the rest.
-    <br><button class="linkbtn" data-a="resetseen">Forget which questions we've had</button></p>`;
+  ${seenHTML()}`;
+}
+
+function seenHTML(){
+  const st=seenStats(), low=lowTopics(st);
+  const left=c=>{const n=st.by[c].total-st.by[c].had;return `${CATS[c].name} (${n} left)`;};
+  let html=`<p class="note" style="text-align:center">${st.total} questions, plus endless sums, clocks and shapes. Questions you've had are kept back until you've seen the rest.`;
+  if(ui.seenReset) html+=`<br><strong>Done. Every question is back in the pot.</strong>`;
+  else if(st.had){
+    html+=`<br><strong>You've had ${st.had} of ${st.total} on this phone.</strong>`;
+    if(low.length) html+=`<br>Running low: ${low.map(left).join(", ")}. After that, those start to repeat.`;
+    html+=`<br><button class="linkbtn" data-a="resetseen">Forget which questions we've had</button>`;
+  }
+  return html+`</p>`;
 }
 
 function scoresHTML(){
@@ -1136,9 +1175,9 @@ function ranksHTML(){
       <span class="pts" aria-label="${p.score} points">${p.score}</span></div>`;}).join("")}</div>`;
 }
 
-/* Shown before each round. A round is one question for every player. */
+/* Shown before each round. A round is one question for every player, all on the round's topic. */
 function renderRound(){
-  const r=state.round, total=state.rounds, first=state.players[0];
+  const r=state.round, total=state.rounds, first=state.players[0], cat=roundCat();
   const isFinal=r===total&&total>1, half=isHalfway();
   $app.innerHTML=`
   <header class="bar">${scoresHTML()}<button class="btn btn-ghost btn-small" data-a="quit">${ui.quitArm?"Tap again to end":"End game"}</button></header>
@@ -1147,6 +1186,7 @@ function renderRound(){
     <span class="rn">${r}</span>
     <span class="of">of ${total}</span>
     <div class="dots" aria-hidden="true">${Array.from({length:total},(_,i)=>`<span class="${i+1<r?"done":i+1===r?"now":""}"></span>`).join("")}</div>
+    <span class="topic" style="${catVars(cat)}"><span class="i" aria-hidden="true">${CATS[cat].icon}</span>${CATS[cat].name}</span>
     <span class="upnext">First up: <span class="a" aria-hidden="true">${first.av}</span> ${esc(first.name)}</span>
   </section>
   ${half?`<h2 class="halfh">Halfway scores</h2>${ranksHTML()}`:""}
@@ -1162,6 +1202,7 @@ function showRound(prefix){
   if(state.round===1) parts.push(line("round1"));
   else if(state.round===state.rounds&&state.rounds>1) parts.push(line("finalRound"));
   else parts.push(line("round",{n:state.round}));
+  parts.push(line("roundTopic",{cat:CATS[roundCat()].name}));
   if(isHalfway()){
     const pts=n=>n===1?"1 point":`${n} points`;
     const ps=state.players.slice().sort((a,b)=>b.score-a.score), top=ps[0].score, leaders=ps.filter(p=>p.score===top);
@@ -1208,8 +1249,8 @@ $app.addEventListener("click",e=>{
     case "per": setup.per=+b.dataset.v; saveSetup(); render(); break;
     case "voice": setup.voice=!setup.voice; saveSetup(); if(!setup.voice) Speech.stop(); render(); break;
     case "sound": setup.sound=!setup.sound; saveSetup(); Sfx.pop(); render(); break;
-    case "resetseen": seen=new Set(); saveSeen(); b.textContent="Done. Every question is back in the pot."; break;
-    case "start": case "again": startGame(); break;
+    case "resetseen": seen=new Set(); saveSeen(); ui.seenReset=true; render(); break;
+    case "start": case "again": ui.seenReset=false; startGame(); break;
     case "setup": Speech.stop(); state=null; render(); window.scrollTo(0,0); break;
     case "say": readQuestion(); break;
     case "skip": nextQuestion(false,line("skip")); break;

@@ -8,9 +8,10 @@ An after-dinner family quiz for one phone passed round the table.
 - Questions are read aloud ("Sam, you're up next…") using the phone's built-in speech, with a host who varies what they say.
 - Mix of multiple choice and open questions (the table judges open answers).
 - Topics: General Knowledge, Geography, Music, Science, Maths, Disney.
+- Each round has one topic, so everyone answers a question on the same thing. Every chosen topic comes up once before any repeats, and never twice in a row.
 - Picture questions: clock faces, shapes, flags and emoji puzzles.
 - Maths, clock and shape questions are generated, so they never run out.
-- Questions already seen on a phone are held back until the rest have been played.
+- Questions already seen on a phone are held back until the rest have been played. The setup screen shows how many you've had on this phone and which topics are running low. This is stored on the phone only, so each phone or browser keeps its own count.
 - Bright "sweet shop" look, sound effects and confetti. All text meets WCAG AA contrast (4.5:1).
 
 ## Files
