@@ -998,7 +998,7 @@ const LINES={
   round1:["Round one! Let's get started.","Welcome to round one!","Here we go, round one!"],
   round:["Round {n}!","Here comes round {n}!","On to round {n}!","Get ready for round {n}!"],
   finalRound:["It's the final round!","Last round, everybody!","Here comes the final round!"],
-  roundTopic:["This round is all about {cat}.","This round's topic is {cat}.","It's {cat} this round.","Everyone gets a {cat} question this round."],
+  roundTopic:["This round is all about {cat}.","This round's topic is {cat}.","It's {cat} this round."],
   half:["We're halfway there! Let's check the scores.","Halfway through! Here's how everyone's doing.","That's half the quiz done! Time for the scores."],
   leader:["{name} is in the lead with {pts}.","{name} is out in front with {pts}.","{name} is top of the table with {pts}."],
   level:["It's neck and neck! {name} are level on {pts}.","It's a tie at the top! {name} are on {pts} each."],
@@ -1039,7 +1039,7 @@ function score(correct){
   return 0;
 }
 function advance(prefix,delay){
-  state.turn++;
+  state.turn++; state.skipped=false;
   if(state.turn>=state.total){endGame(prefix);return;}
   if(state.turn%state.players.length===0){showRound(prefix);return;}
   nextQuestion(false,prefix,delay);
@@ -1161,7 +1161,7 @@ function renderPlay(){
   <section class="answers" aria-label="Answers">${body}</section>
   <div class="tools">
     ${Speech.ok&&setup.voice?`<button class="btn btn-ghost btn-small" data-a="say">${ICON_SPEAK} Read again</button>`:"<span></span>"}
-    ${state.phase!=="done"?`<button class="btn btn-ghost btn-small" data-a="skip">Skip this question</button>`:""}
+    ${state.phase!=="done"?(state.skipped?`<span class="note">Skip used this round</span>`:`<button class="btn btn-ghost btn-small" data-a="skip">Skip this question</button>`):""}
   </div>`;
 }
 
@@ -1253,7 +1253,8 @@ $app.addEventListener("click",e=>{
     case "start": case "again": ui.seenReset=false; startGame(); break;
     case "setup": Speech.stop(); state=null; render(); window.scrollTo(0,0); break;
     case "say": readQuestion(); break;
-    case "skip": nextQuestion(false,line("skip")); break;
+    /* One skip per player per round: the replacement question can't be skipped. */
+    case "skip": if(state.skipped) break; state.skipped=true; nextQuestion(false,line("skip")); break;
     case "opt": {
       if(state.phase==="done") return;
       state.picked=+b.dataset.i; const right=state.opts[state.picked]===state.q.a;
