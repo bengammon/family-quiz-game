@@ -67,6 +67,8 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .seg button{border:2px solid var(--edge);background:var(--card);border-radius:14px;min-height:50px;font-family:var(--display);font-weight:700;font-size:1.2rem}
 .seg button[aria-pressed="true"]{background:var(--pop);border-color:var(--ink)}
+.seg.two{grid-template-columns:1fr 1fr}
+.seg.two button{font-size:1.05rem;padding:6px 8px}
 .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .switch{width:58px;height:34px;border-radius:999px;border:2px solid var(--edge);background:var(--fade-bg);position:relative;flex:none}
 .switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--edge);transition:transform .15s}
@@ -136,6 +138,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .roundcard .of{font-family:var(--display);font-weight:600;font-size:1.3rem}
 .roundcard .topic{margin-top:14px;background:var(--c);color:var(--ci);border:3px solid var(--ci);border-radius:999px;padding:8px 20px;font-family:var(--display);font-weight:700;font-size:1.45rem;display:inline-flex;align-items:center;gap:10px}
 .roundcard .topic .i{font-size:1.7rem;line-height:1}
+.roundcard .kind{margin-top:8px;font-family:var(--display);font-weight:700;font-size:1.15rem}
 .roundcard .upnext{margin-top:12px;background:var(--card);border-radius:999px;padding:8px 18px;font-family:var(--display);font-weight:600;font-size:1.15rem;display:inline-flex;align-items:center;gap:8px}
 .roundcard .upnext .a{font-size:1.6rem;line-height:1}
 .dots{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:10px}
@@ -910,7 +913,7 @@ function toast(text){
 const AVATARS=[["🦊","fox"],["🐻","bear"],["🐼","panda"],["🦄","unicorn"],["🐸","frog"],["🐯","tiger"],["🐵","monkey"],["🐰","rabbit"],
   ["🐨","koala"],["🦁","lion"],["🐙","octopus"],["🐧","penguin"],["🐶","dog"],["🐱","cat"],["🦖","dinosaur"],["🐢","turtle"],["🦉","owl"],["🐝","bee"]];
 const avName=a=>(AVATARS.find(x=>x[0]===a)||[a,"animal"])[1];
-const DEFAULT_SETUP={players:[{name:"",age:"",av:"🦊"},{name:"",age:"",av:"🐻"}],cats:Object.keys(CATS),per:5,voice:true,sound:true};
+const DEFAULT_SETUP={players:[{name:"",age:"",av:"🦊"},{name:"",age:"",av:"🐻"}],cats:Object.keys(CATS),types:["mc","open"],per:5,voice:true,sound:true};
 let setup=Object.assign({},DEFAULT_SETUP,store.get("pr_setup_v1",{}));
 function freeAvatar(except){const used=new Set(setup.players.filter((p,i)=>i!==except).map(p=>p.av));return (AVATARS.find(a=>!used.has(a[0]))||AVATARS[0])[0];}
 /* Fills gaps in settings saved by older versions (e.g. players with no animal yet). Runs on load and after a live update. */
@@ -920,6 +923,7 @@ function normalizeSetup(){
   if(typeof setup.sound!=="boolean") setup.sound=true;
   if(typeof setup.voice!=="boolean") setup.voice=true;
   if(!Array.isArray(setup.cats)) setup.cats=Object.keys(CATS);
+  if(!Array.isArray(setup.types)) setup.types=["mc","open"];
   if(state&&Array.isArray(state.players)) state.players.forEach((p,i)=>{ if(!AVATARS.some(a=>a[0]===p.av)){
     const m=setup.players.find(s=>s.name.trim()===p.name); p.av=m?m.av:AVATARS[i%AVATARS.length][0]; } });
 }
@@ -940,11 +944,13 @@ function startGame(){
   const players=setup.players.map(p=>({name:p.name.trim(),age:p.age,av:p.av})).filter(p=>p.name);
   if(!players.length){ui.error="Add at least one player's name to start.";render();return;}
   if(!setup.cats.length){ui.error="Pick at least one topic.";render();return;}
+  if(!setup.types.length){ui.error="Pick at least one question type.";render();return;}
   ui.error=""; ui.pickFor=null;
   state={players:players.map(p=>({...p,score:0,r:startRating(p.age),streak:0,best:0,answered:0})),
     total:players.length*setup.per,turn:0,used:[],q:null,mode:null,opts:[],phase:"ask",picked:null,screen:"play"};
   try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{});}catch(e){}
   state.rounds=setup.per; state.roundCats=planTopics(setup.cats,state.rounds);
+  state.roundModes=planModes(setup.types,state.rounds); state.mixed=setup.types.length>1;
   showRound();
 }
 
@@ -959,21 +965,36 @@ function planTopics(cats,rounds){
   }
   return out.slice(0,rounds);
 }
+/* Each round is all multiple choice or all open answer, so every player gets the same kind of question.
+   With both types on, rounds are split evenly in a random order, never more than two of a kind in a row. */
+function planModes(types,rounds){
+  if(types.length<2) return Array(rounds).fill(types[0]||"mc");
+  let out;
+  for(let tries=0;tries<50;tries++){
+    out=shuffle(Array.from({length:rounds},(_,i)=>i%2?"open":"mc"));
+    if(!out.some((m,i)=>i>=2&&m===out[i-1]&&m===out[i-2])) break;
+  }
+  if(rounds%2&&Math.random()<.5) out=out.map(m=>m==="mc"?"open":"mc");
+  return out;
+}
+const roundMode=()=>(state.roundModes&&state.roundModes[state.round-1])||"mc";
+const MODE_NAME={mc:"Multiple choice",open:"Open answer"};
 /* The current round's topic. Falls back to a random chosen topic for games saved before rounds had topics. */
 const roundCat=()=>{ if(!state.roundCats) state.roundCats=planTopics(setup.cats.length?setup.cats:Object.keys(CATS),state.rounds||setup.per);
   return state.roundCats[state.round-1]||state.roundCats[0]; };
 
 function nextQuestion(first,prefix,delay){
   const p=cur(), used=new Set(state.used);
-  const cat=roundCat();
+  const cat=roundCat(), mode=roundMode();
   const target=clamp(p.r+(Math.random()-.5)*.9,1,5), lvl=Math.round(target);
+  const under10=parseInt(p.age,10)<10;   // clock questions are only for players under 10
   let q=null;
-  if(cat==="mat"){const x=Math.random(); if(x<.42) q=genArith(lvl); else if(x<.62) q=genClock(lvl); else if(x<.72) q=genShape(lvl);}
+  if(cat==="mat"){const x=Math.random(); if(x<.42) q=genArith(lvl); else if(x<.62){ if(under10) q=genClock(lvl); } else if(x<.72) q=genShape(lvl);}
   if(cat==="geo"&&Math.random()<.28) q=genFlag(target,used);
-  if(!q) q=pickFrom(POOLS[cat],target,used);
+  if(q&&q.mc&&mode==="open") q=null;     // some questions only work with options
+  if(!q) q=pickFrom(mode==="open"?POOLS[cat].filter(x=>!x.mc):POOLS[cat],target,used);
   state.used.push(q.id); seen.add(q.id); saveSeen();
-  const mcChance=p.r<2.5?.6:.45;
-  state.q={...q}; state.mode=(q.mc||Math.random()<mcChance)?"mc":"open";
+  state.q={...q}; state.mode=mode;
   state.opts=shuffle([q.a,...q.w]); state.phase="ask"; state.picked=null; state.feedback=null;
   render(); window.scrollTo(0,0); readQuestion(prefix,delay);
 }
@@ -991,13 +1012,12 @@ const LINES={
   wrong:["Not quite. The answer is {a}.","Oh, so close! It was {a}.","Unlucky, {name}. The answer is {a}.","Ooh, not this time. It's {a}.",
     "Good try! The right answer is {a}.","Oh no! It was {a}."],
   reveal:["The answer is {a}.","And the answer is... {a}!","It's {a}!","Drum roll please... {a}!","The answer we were looking for is {a}."],
-  judgeRight:["Point to {name}!","Nice one, {name}!","Well done, {name}!","A point for {name}!","Great answer, {name}!"],
-  judgeWrong:["Never mind, {name}.","Unlucky, {name}.","Better luck next time, {name}.","Oh well, {name}. The next one's yours.","So close, {name}."],
-  streak:["That's {n} in a row!","{n} in a row! You're on fire!","Wow, {n} in a row!","{n} in a row. Unstoppable!"],
   skip:["Let's try a different one.","Okay, here's another one.","No problem. New question!"],
   round1:["Round one! Let's get started.","Welcome to round one!","Here we go, round one!"],
   round:["Round {n}!","Here comes round {n}!","On to round {n}!","Get ready for round {n}!"],
   finalRound:["It's the final round!","Last round, everybody!","Here comes the final round!"],
+  roundMc:["It's a multiple choice round.","This is a multiple choice round, so you'll get some options.","Multiple choice this time."],
+  roundOpen:["No options this round, just say your answer.","It's an open round, so say your answer out loud.","This round there are no options. Just say your answer."],
   roundTopic:["This round is all about {cat}.","This round's topic is {cat}.","It's {cat} this round."],
   half:["We're halfway there! Let's check the scores.","Halfway through! Here's how everyone's doing.","That's half the quiz done! Time for the scores."],
   leader:["{name} is in the lead with {pts}.","{name} is out in front with {pts}.","{name} is top of the table with {pts}."],
@@ -1093,6 +1113,11 @@ function renderSetup(){
     <p class="note">Each round has one topic, so everyone gets a question on the same thing.</p>
     <div class="chips">${Object.entries(CATS).map(([k,c])=>`<button class="chip" data-a="cat" data-c="${k}" style="${catVars(k)}" aria-pressed="${setup.cats.includes(k)}"><span aria-hidden="true">${c.icon}</span>${c.name}</button>`).join("")}</div>
   </section>
+  <section class="panel" aria-labelledby="h-types">
+    <h2 id="h-types">Question types</h2>
+    <div class="seg two" role="group" aria-labelledby="h-types">${Object.entries(MODE_NAME).map(([k,n])=>`<button data-a="type" data-v="${k}" aria-pressed="${setup.types.includes(k)}">${n}</button>`).join("")}</div>
+    <p class="note">Open answer: say it out loud, then everyone decides if it's right. With both on, each round is one type for everyone.</p>
+  </section>
   <section class="panel" aria-labelledby="h-len">
     <h2 id="h-len">Questions each</h2>
     <div class="seg" role="group" aria-labelledby="h-len">${[3,5,8,10,12].map(v=>`<button data-a="per" data-v="${v}" aria-pressed="${setup.per===v}">${v}</button>`).join("")}</div>
@@ -1187,6 +1212,7 @@ function renderRound(){
     <span class="of">of ${total}</span>
     <div class="dots" aria-hidden="true">${Array.from({length:total},(_,i)=>`<span class="${i+1<r?"done":i+1===r?"now":""}"></span>`).join("")}</div>
     <span class="topic" style="${catVars(cat)}"><span class="i" aria-hidden="true">${CATS[cat].icon}</span>${CATS[cat].name}</span>
+    ${state.mixed?`<span class="kind">${MODE_NAME[roundMode()]} round</span>`:""}
     <span class="upnext">First up: <span class="a" aria-hidden="true">${first.av}</span> ${esc(first.name)}</span>
   </section>
   ${half?`<h2 class="halfh">Halfway scores</h2>${ranksHTML()}`:""}
@@ -1203,6 +1229,7 @@ function showRound(prefix){
   else if(state.round===state.rounds&&state.rounds>1) parts.push(line("finalRound"));
   else parts.push(line("round",{n:state.round}));
   parts.push(line("roundTopic",{cat:CATS[roundCat()].name}));
+  if(state.mixed) parts.push(line(roundMode()==="mc"?"roundMc":"roundOpen"));
   if(isHalfway()){
     const pts=n=>n===1?"1 point":`${n} points`;
     const ps=state.players.slice().sort((a,b)=>b.score-a.score), top=ps[0].score, leaders=ps.filter(p=>p.score===top);
@@ -1247,6 +1274,7 @@ $app.addEventListener("click",e=>{
       document.querySelector(`.av[data-i="${i}"]`)?.focus(); break;}
     case "cat": {const c=b.dataset.c; setup.cats=setup.cats.includes(c)?setup.cats.filter(x=>x!==c):[...setup.cats,c]; saveSetup(); render(); break;}
     case "per": setup.per=+b.dataset.v; saveSetup(); render(); break;
+    case "type": {const v=b.dataset.v; setup.types=setup.types.includes(v)?setup.types.filter(x=>x!==v):[...setup.types,v]; saveSetup(); render(); break;}
     case "voice": setup.voice=!setup.voice; saveSetup(); if(!setup.voice) Speech.stop(); render(); break;
     case "sound": setup.sound=!setup.sound; saveSetup(); Sfx.pop(); render(); break;
     case "resetseen": seen=new Set(); saveSeen(); ui.seenReset=true; render(); break;
@@ -1258,16 +1286,16 @@ $app.addEventListener("click",e=>{
     case "opt": {
       if(state.phase==="done") return;
       state.picked=+b.dataset.i; const right=state.opts[state.picked]===state.q.a;
-      state.phase="done"; const streak=score(right), vars={name:cur().name,a:state.q.a};
-      state.feedback=line(right?"right":"wrong",vars); render(); if(!right) Fx.shake();
-      Speech.say([state.feedback,streak?line("streak",{n:streak}):null],650);
+      /* No spoken verdict: the sound effect says right or wrong, and the words stay on screen.
+         Stop any reading still going, so it doesn't run on after the answer. */
+      Speech.stop(); state.phase="done"; score(right);
+      state.feedback=line(right?"right":"wrong",{name:cur().name,a:state.q.a}); render(); if(!right) Fx.shake();
       break;}
     case "next": advance(); break;
     case "go": state.screen="play"; nextQuestion(false); break;
     case "reveal": state.phase="revealed"; Sfx.pop(); render(); Speech.say([line("reveal",{a:state.q.a})]); break;
-    case "judge": {const ok=b.dataset.v==="1"; const name=cur().name; const streak=score(ok);
-      const said=[line(ok?"judgeRight":"judgeWrong",{name}),streak?line("streak",{n:streak}):""].filter(Boolean).join(" ");
-      advance(said,700); break;}
+    /* No spoken verdict here either. The short delay lets the sound effect finish before the next player is called. */
+    case "judge": Speech.stop(); score(b.dataset.v==="1"); advance(null,700); break;
     case "quit":
       if(!ui.quitArm){ui.quitArm=true;render();clearTimeout(quitTimer);quitTimer=setTimeout(()=>{if(ui.quitArm){ui.quitArm=false;if(state&&(state.screen==="play"||state.screen==="round"))render();}},3000);}
       else {ui.quitArm=false;Speech.stop();if(state.turn>0){state.total=state.turn;endGame();}else{state=null;render();}}
