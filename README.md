@@ -4,6 +4,7 @@ An after-dinner family quiz for one phone passed round the table.
 
 **Play it:** https://bengammon.github.io/family-quiz-game/
 
+- Setup runs in steps after the intro screen: players, topics, questions, then game options (random player order each round, skipping on or off and how many skips each player gets per game, voice and sound).
 - Each player picks an animal and enters a name and age. Age sets the starting level, then difficulty adapts: harder after right answers, easier after wrong ones.
 - Questions are read aloud ("Sam, you're up next…") using the phone's built-in speech, with a host who varies what they say.
 - Multiple choice and open questions (the table judges open answers). Either type can be turned off at the start. With both on, each round is all one type, so every player gets the same kind of question.
@@ -11,7 +12,7 @@ An after-dinner family quiz for one phone passed round the table.
 - Each round has one topic, so everyone answers a question on the same thing. Every chosen topic comes up once before any repeats, and never twice in a row.
 - Picture questions: clock faces (players under 10 only), shapes, flags and emoji puzzles.
 - Maths, clock and shape questions are generated, so they never run out.
-- Questions already seen on a phone are held back until the rest have been played. The setup screen shows how many you've had on this phone and which topics are running low. This is stored on the phone only, so each phone or browser keeps its own count.
+- Questions already seen on a phone are held back until the rest have been played. The intro screen shows how many you've had on this phone and which topics are running low. This is stored on the phone only, so each phone or browser keeps its own count.
 - Bright "sweet shop" look, sound effects and confetti. All text meets WCAG AA contrast (4.5:1).
 
 ## Files
@@ -24,6 +25,8 @@ An after-dinner family quiz for one phone passed round the table.
   ```
 
   Then commit both files and push. GitHub Pages updates within a minute or two.
+
+- Bump `VERSION` in `family-quiz-game.html` with each change. It shows at the bottom of the intro screen, so you can tell which version a phone has loaded.
 
 ## Editing questions
 

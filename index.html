@@ -62,6 +62,14 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hero h1 .w1{color:var(--t1)} .hero h1 .w2{color:var(--t2)} .hero h1 .w3{color:var(--t3)}
 .hero p{margin:0;color:var(--muted);max-width:34ch}
 .sweets{font-size:1.6rem;letter-spacing:.2em}
+.intro{align-items:center;text-align:center;padding-block:clamp(28px, 10vh, 80px) 8px;gap:14px}
+.intro p{font-size:1.1rem}
+.ver{text-align:center;color:var(--muted);font-size:.85rem;margin:8px 0 0}
+.wiz{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+.wiz .stepno{text-align:center;font-family:var(--display);font-weight:600;color:var(--muted)}
+.wiz .dots{margin:0}
+.wiz .dots span{width:12px;height:12px;border-width:2px}
+.wiz .dots span.now{background:var(--pop)}
 .panel{background:var(--card);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:14px;border:2px solid var(--line)}
 .panel h2{font-size:1.35rem}
 .prow,.phead{display:grid;grid-template-columns:52px minmax(0,1fr) 72px 40px;gap:8px;align-items:center}
@@ -84,6 +92,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .seg button{border:2px solid var(--edge);background:var(--card);border-radius:14px;min-height:50px;font-family:var(--display);font-weight:700;font-size:1.2rem}
 .seg button[aria-pressed="true"]{background:var(--pop);border-color:var(--ink)}
 .seg.two{grid-template-columns:1fr 1fr}
+.seg.four{grid-template-columns:repeat(4,1fr)}
+.seg.four button{font-size:1.05rem;padding:4px}
+.sub{padding-left:14px;border-left:3px solid var(--line);display:flex;flex-direction:column;gap:10px}
 .seg.two button{font-size:1.05rem;padding:6px 8px}
 .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .switch{width:58px;height:34px;border-radius:999px;border:2px solid var(--edge);background:var(--fade-bg);position:relative;flex:none}
@@ -929,7 +940,7 @@ function toast(text){
 const AVATARS=[["🦊","fox"],["🐻","bear"],["🐼","panda"],["🦄","unicorn"],["🐸","frog"],["🐯","tiger"],["🐵","monkey"],["🐰","rabbit"],
   ["🐨","koala"],["🦁","lion"],["🐙","octopus"],["🐧","penguin"],["🐶","dog"],["🐱","cat"],["🦖","dinosaur"],["🐢","turtle"],["🦉","owl"],["🐝","bee"]];
 const avName=a=>(AVATARS.find(x=>x[0]===a)||[a,"animal"])[1];
-const DEFAULT_SETUP={players:[{name:"",age:"",av:"🦊"},{name:"",age:"",av:"🐻"}],cats:Object.keys(CATS),types:["mc","open"],per:5,voice:true,sound:true};
+const DEFAULT_SETUP={players:[{name:"",age:"",av:"🦊"},{name:"",age:"",av:"🐻"}],cats:Object.keys(CATS),types:["mc","open"],per:5,voice:true,sound:true,shuffle:false,skip:true,skips:0};
 let setup=Object.assign({},DEFAULT_SETUP,store.get("pr_setup_v1",{}));
 function freeAvatar(except){const used=new Set(setup.players.filter((p,i)=>i!==except).map(p=>p.av));return (AVATARS.find(a=>!used.has(a[0]))||AVATARS[0])[0];}
 /* Fills gaps in settings saved by older versions (e.g. players with no animal yet). Runs on load and after a live update. */
@@ -940,11 +951,14 @@ function normalizeSetup(){
   if(typeof setup.voice!=="boolean") setup.voice=true;
   if(!Array.isArray(setup.cats)) setup.cats=Object.keys(CATS);
   if(!Array.isArray(setup.types)) setup.types=["mc","open"];
+  if(typeof setup.shuffle!=="boolean") setup.shuffle=false;
+  if(typeof setup.skip!=="boolean") setup.skip=true;
+  if(![0,1,2,3].includes(setup.skips)) setup.skips=0;
   if(state&&Array.isArray(state.players)) state.players.forEach((p,i)=>{ if(!AVATARS.some(a=>a[0]===p.av)){
     const m=setup.players.find(s=>s.name.trim()===p.name); p.av=m?m.av:AVATARS[i%AVATARS.length][0]; } });
 }
 let state=null;      // the running game
-let ui={error:"",quitArm:false,pickFor:null};
+let ui={error:"",quitArm:false,pickFor:null,step:"intro"};
 const saveSetup=()=>store.set("pr_setup_v1",setup);
 normalizeSetup(); saveSetup();
 
@@ -953,7 +967,19 @@ function startRating(age){
   if(age<=6) return 1; if(age<=8) return 1.4; if(age<=10) return 1.9; if(age<=12) return 2.4;
   if(age<=15) return 2.9; if(age<=17) return 3.3; return 3.5;
 }
-const cur=()=>state.players[state.turn%state.players.length];
+/* Who answers on a given turn. Each round has its own order: the list as entered, or shuffled when
+   "Randomise player order each round" is on (never the same player twice in a row across rounds). */
+function planOrders(n,rounds,mix){
+  const out=[];
+  for(let r=0;r<rounds;r++){
+    const o=mix?shuffle([...Array(n).keys()]):[...Array(n).keys()];
+    if(mix&&n>1&&out.length&&o[0]===out[out.length-1][n-1]){const j=1+Math.floor(Math.random()*(n-1));[o[0],o[j]]=[o[j],o[0]];}
+    out.push(o);
+  }
+  return out;
+}
+const playerAt=t=>{const n=state.players.length,o=state.orders&&state.orders[Math.floor(t/n)];return state.players[o?o[t%n]:t%n];};
+const cur=()=>playerAt(state.turn);
 const posName=n=>n+(/s$/i.test(n)?"'":"'s");
 
 function startGame(){
@@ -967,6 +993,8 @@ function startGame(){
   try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{});}catch(e){}
   state.rounds=setup.per; state.roundCats=planTopics(setup.cats,state.rounds);
   state.roundModes=planModes(setup.types,state.rounds); state.mixed=setup.types.length>1;
+  state.orders=planOrders(players.length,state.rounds,setup.shuffle);
+  state.skipLimit=setup.skip?setup.skips:null;   // null: no skipping; 0: no limit (still one a turn); n: n per game
   showRound();
 }
 
@@ -1107,12 +1135,41 @@ function render(){
 function minutesNote(){const n=setup.players.filter(p=>p.name.trim()).length||1;
   return `About ${Math.max(2,Math.round(n*setup.per*40/60))} minutes with ${n} player${n>1?"s":""}.`;}
 
+/* Setup is an intro screen, then four steps. Settings save as they change, so Back never loses anything. */
+const VERSION="2.0";   // bump with every change, so it's clear which version is on the phone
+const STEPS=[["players","Players"],["topics","Topics"],["questions","Questions"],["options","Game options"]];
 function renderSetup(){
-  const taken=i=>new Set(setup.players.filter((p,j)=>j!==i).map(p=>p.av));
+  if(!STEPS.some(x=>x[0]===ui.step)) return renderIntro();
+  const i=STEPS.findIndex(x=>x[0]===ui.step), last=i===STEPS.length-1;
   $app.innerHTML=`
-  <header class="hero"><div class="sweets" aria-hidden="true">🍭🧁🍬</div><h1><span class="w1">Family</span> <span class="w2">Quiz</span> <span class="w3">Game</span></h1>
+  <header class="wiz">
+    <button class="btn btn-ghost btn-small" data-a="back">‹ Back</button>
+    <span class="stepno">Step ${i+1} of ${STEPS.length}</span>
+    <div class="dots" aria-hidden="true">${STEPS.map((_,j)=>`<span class="${j<i?"done":j===i?"now":""}"></span>`).join("")}</div>
+  </header>
+  ${STEP_HTML[ui.step]()}
+  ${ui.error?`<p class="err" role="alert">${esc(ui.error)}</p>`:""}
+  ${last?`<button class="btn btn-main" data-a="start">Start the quiz 🎉</button>`
+        :`<button class="btn btn-main" data-a="fwd">Next: ${STEPS[i+1][1]} ▶</button>`}`;
+}
+function renderIntro(){
+  $app.innerHTML=`
+  <header class="hero intro"><div class="sweets" aria-hidden="true">🍭🧁🍬</div><h1><span class="w1">Family</span> <span class="w2">Quiz</span> <span class="w3">Game</span></h1>
     <p>The after-dinner quiz where every question is pitched at whoever's holding the phone.</p></header>
-  <section class="panel" aria-labelledby="h-players">
+  <button class="btn btn-main" data-a="begin">Start ▶</button>
+  ${seenHTML()}
+  <p class="ver">Version ${VERSION}</p>`;
+}
+/* Checked before moving on from a step. Returns an error message, or nothing. */
+const STEP_CHECK={
+  players:()=>setup.players.some(p=>p.name.trim())?"":"Add at least one player's name.",
+  topics:()=>setup.cats.length?"":"Pick at least one topic.",
+  questions:()=>setup.types.length?"":"Pick at least one question type."
+};
+const STEP_HTML={
+  players(){
+    const taken=i=>new Set(setup.players.filter((p,j)=>j!==i).map(p=>p.av));
+    return `<section class="panel" aria-labelledby="h-players">
     <h2 id="h-players">Players</h2>
     <div class="phead label"><span></span><span>Name</span><span>Age</span><span></span></div>
     ${setup.players.map((p,i)=>`<div class="prow">
@@ -1123,13 +1180,14 @@ function renderSetup(){
       ${ui.pickFor===i?`<div class="avgrid" role="group" aria-label="Animals">${AVATARS.map(([a,n])=>`<button data-a="setav" data-i="${i}" data-v="${a}" aria-label="${n}" aria-pressed="${p.av===a}" ${taken(i).has(a)?"disabled":""}>${a}</button>`).join("")}</div>`:""}`).join("")}
     ${setup.players.length<8?`<button class="btn btn-ghost" data-a="add">+ Add player</button>`:""}
     <p class="note">Tap the animal to change it. Age sets the starting level, then questions get harder after right answers and easier after wrong ones.</p>
-  </section>
-  <section class="panel" aria-labelledby="h-topics">
+  </section>`;
+  },
+  topics:()=>`<section class="panel" aria-labelledby="h-topics">
     <h2 id="h-topics">Topics</h2>
     <p class="note">Each round has one topic, so everyone gets a question on the same thing.</p>
     <div class="chips">${Object.entries(CATS).map(([k,c])=>`<button class="chip" data-a="cat" data-c="${k}" style="${catVars(k)}" aria-pressed="${setup.cats.includes(k)}"><span aria-hidden="true">${c.icon}</span>${c.name}</button>`).join("")}</div>
-  </section>
-  <section class="panel" aria-labelledby="h-types">
+  </section>`,
+  questions:()=>`<section class="panel" aria-labelledby="h-types">
     <h2 id="h-types">Question types</h2>
     <div class="seg two" role="group" aria-labelledby="h-types">${Object.entries(MODE_NAME).map(([k,n])=>`<button data-a="type" data-v="${k}" aria-pressed="${setup.types.includes(k)}">${n}</button>`).join("")}</div>
     <p class="note">Open answer: say it out loud, then everyone decides if it's right. With both on, each round is one type for everyone.</p>
@@ -1138,15 +1196,26 @@ function renderSetup(){
     <h2 id="h-len">Questions each</h2>
     <div class="seg" role="group" aria-labelledby="h-len">${[3,5,8,10,12].map(v=>`<button data-a="per" data-v="${v}" aria-pressed="${setup.per===v}">${v}</button>`).join("")}</div>
     <p class="note" id="mins">${minutesNote()}</p>
+  </section>`,
+  options:()=>`<section class="panel" aria-labelledby="h-opts">
+    <h2 id="h-opts">Game options</h2>
+    <div class="toggle"><strong>Randomise player order each round</strong>
+      <button class="switch" role="switch" data-a="opt-shuffle" aria-checked="${setup.shuffle}" aria-label="Randomise player order each round"></button></div>
+    <div class="toggle"><strong>Allow players to skip a question</strong>
+      <button class="switch" role="switch" data-a="opt-skip" aria-checked="${setup.skip}" aria-label="Allow players to skip a question"></button></div>
+    ${setup.skip?`<div class="sub">
+      <span class="label" id="h-skips">Skips each player gets per game</span>
+      <div class="seg four" role="group" aria-labelledby="h-skips">${[[1,"1"],[2,"2"],[3,"3"],[0,"No limit"]].map(([v,t])=>`<button data-a="skips" data-v="${v}" aria-pressed="${setup.skips===v}">${t}</button>`).join("")}</div>
+      <p class="note">A replacement question can't be skipped, so it's never more than one skip a turn.</p></div>`:""}
+  </section>
+  <section class="panel" aria-labelledby="h-sound">
+    <h2 id="h-sound">Sound</h2>
     <div class="toggle"><div><strong>Read questions aloud</strong>${Speech.ok?"":`<p class="note">This browser can't read aloud.</p>`}</div>
       <button class="switch" role="switch" data-a="voice" aria-checked="${setup.voice}" aria-label="Read questions aloud"></button></div>
     <div class="toggle"><strong>Sound effects</strong>
       <button class="switch" role="switch" data-a="sound" aria-checked="${setup.sound}" aria-label="Sound effects"></button></div>
-  </section>
-  ${ui.error?`<p class="err" role="alert">${esc(ui.error)}</p>`:""}
-  <button class="btn btn-main" data-a="start">Start the quiz 🎉</button>
-  ${seenHTML()}`;
-}
+  </section>`
+};
 
 function seenHTML(){
   const st=seenStats(), low=lowTopics(st);
@@ -1162,8 +1231,19 @@ function seenHTML(){
 }
 
 function scoresHTML(){
-  return `<div class="scores">${state.players.map((p,i)=>`<span class="sc ${state.screen==="play"&&i===state.turn%state.players.length?"on":""}">
+  return `<div class="scores">${state.players.map((p,i)=>`<span class="sc ${state.screen==="play"&&p===cur()?"on":""}">
     <span class="a" aria-hidden="true">${p.av}</span>${esc(p.name)} <b>${p.score}</b>${p.streak>=3?` <span aria-label="${p.streak} in a row">🔥</span>`:""}</span>`).join("")}</div>`;
+}
+
+/* Skips: off, a set number per player per game, or no limit. A replacement question can never be skipped. */
+const skipsLeft=p=>state.skipLimit?state.skipLimit-(p.skips||0):Infinity;
+const canSkip=()=>state.skipLimit!=null&&!state.skipped&&skipsLeft(cur())>0;
+function skipHTML(){
+  if(state.skipLimit==null) return "";
+  if(state.skipped) return `<span class="note">Skip used</span>`;
+  const left=skipsLeft(cur());
+  if(left<=0) return `<span class="note">No skips left</span>`;
+  return `<button class="btn btn-ghost btn-small" data-a="skip">Skip this question${state.skipLimit?` (${left} left)`:""}</button>`;
 }
 
 function renderPlay(){
@@ -1180,7 +1260,7 @@ function renderPlay(){
     if(state.phase==="done"){
       const right=state.opts[state.picked]===q.a;
       body+=`<div class="result ${right?"ok":"no"}" role="status">${esc(state.feedback||(right?"Correct!":`It's ${q.a}.`))}${right?" 🎉":""}</div>
-        <button class="btn btn-main" data-a="next">${state.turn+1>=state.total?"See the scores 🏆":`Next: ${state.players[(state.turn+1)%state.players.length].av} ${esc(state.players[(state.turn+1)%state.players.length].name)}`}</button>`;
+        <button class="btn btn-main" data-a="next">${state.turn+1>=state.total?"See the scores 🏆":`Next: ${playerAt(state.turn+1).av} ${esc(playerAt(state.turn+1).name)}`}</button>`;
     }
   } else {
     if(state.phase==="ask"){
@@ -1202,7 +1282,7 @@ function renderPlay(){
   <section class="answers" aria-label="Answers">${body}</section>
   <div class="tools">
     ${Speech.ok&&setup.voice?`<button class="btn btn-ghost btn-small" data-a="say">${ICON_SPEAK} Read again</button>`:"<span></span>"}
-    ${state.phase!=="done"?(state.skipped?`<span class="note">Skip used this round</span>`:`<button class="btn btn-ghost btn-small" data-a="skip">Skip this question</button>`):""}
+    ${state.phase!=="done"?skipHTML():""}
   </div>`;
 }
 
@@ -1218,7 +1298,7 @@ function ranksHTML(){
 
 /* Shown before each round. A round is one question for every player, all on the round's topic. */
 function renderRound(){
-  const r=state.round, total=state.rounds, first=state.players[0], cat=roundCat();
+  const r=state.round, total=state.rounds, first=playerAt(state.turn), cat=roundCat();
   const isFinal=r===total&&total>1, half=isHalfway();
   $app.innerHTML=`
   <header class="bar">${scoresHTML()}<button class="btn btn-ghost btn-small" data-a="quit">${ui.quitArm?"Tap again to end":"End game"}</button></header>
@@ -1252,7 +1332,7 @@ function showRound(prefix){
     parts.push(line("half"));
     parts.push(leaders.length===1?line("leader",{name:leaders[0].name,pts:pts(top)}):line("level",{name:leaders.map(p=>p.name).join(" and "),pts:pts(top)}));
   }
-  if(state.players.length>1) parts.push(line("firstUp",{name:state.players[0].name}));
+  if(state.players.length>1) parts.push(line("firstUp",{name:playerAt(state.turn).name}));
   Speech.say(parts,550);
 }
 
@@ -1294,11 +1374,17 @@ $app.addEventListener("click",e=>{
     case "voice": setup.voice=!setup.voice; saveSetup(); if(!setup.voice) Speech.stop(); render(); break;
     case "sound": setup.sound=!setup.sound; saveSetup(); Sfx.pop(); render(); break;
     case "resetseen": seen=new Set(); saveSeen(); ui.seenReset=true; render(); break;
+    case "begin": ui.step="players"; ui.error=""; ui.seenReset=false; render(); window.scrollTo(0,0); break;
+    case "fwd": {const err=STEP_CHECK[ui.step]?.(); if(err){ui.error=err;render();break;}
+      ui.error=""; ui.pickFor=null; ui.step=STEPS[STEPS.findIndex(x=>x[0]===ui.step)+1][0]; render(); window.scrollTo(0,0); break;}
+    case "back": {const i=STEPS.findIndex(x=>x[0]===ui.step); ui.error=""; ui.pickFor=null; ui.step=i>0?STEPS[i-1][0]:"intro"; render(); window.scrollTo(0,0); break;}
+    case "opt-shuffle": setup.shuffle=!setup.shuffle; saveSetup(); render(); break;
+    case "opt-skip": setup.skip=!setup.skip; saveSetup(); render(); break;
+    case "skips": setup.skips=+b.dataset.v; saveSetup(); render(); break;
     case "start": case "again": ui.seenReset=false; startGame(); break;
-    case "setup": Speech.stop(); state=null; render(); window.scrollTo(0,0); break;
+    case "setup": Speech.stop(); state=null; ui.step="players"; render(); window.scrollTo(0,0); break;
     case "say": readQuestion(); break;
-    /* One skip per player per round: the replacement question can't be skipped. */
-    case "skip": if(state.skipped) break; state.skipped=true; nextQuestion(false,line("skip")); break;
+    case "skip": if(!canSkip()) break; state.skipped=true; cur().skips=(cur().skips||0)+1; nextQuestion(false,line("skip")); break;
     case "opt": {
       if(state.phase==="done") return;
       state.picked=+b.dataset.i; const right=state.opts[state.picked]===state.q.a;
