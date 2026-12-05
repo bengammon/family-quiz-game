@@ -166,6 +166,9 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .roundcard .topic{margin-top:14px;background:var(--c);color:var(--ci);border:3px solid var(--ci);border-radius:999px;padding:8px 20px;font-family:var(--display);font-weight:700;font-size:1.45rem;display:inline-flex;align-items:center;gap:10px}
 .roundcard .topic .i{font-size:1.7rem;line-height:1}
 .roundcard .kind{margin-top:8px;font-family:var(--display);font-weight:700;font-size:1.15rem}
+.roundcard .vs{margin-top:8px;font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1.25;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px}
+.roundcard .vs .x{font-size:1rem;font-weight:600}
+.roundcard .sdmsg{margin:8px 0 0;max-width:32ch;font-weight:600}
 .roundcard .upnext{margin-top:12px;background:var(--card);border-radius:999px;padding:8px 18px;font-family:var(--display);font-weight:600;font-size:1.15rem;display:inline-flex;align-items:center;gap:8px}
 .roundcard .upnext .a{font-size:1.6rem;line-height:1}
 .dots{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:10px}
@@ -979,7 +982,7 @@ function planOrders(n,rounds,mix){
   return out;
 }
 const playerAt=t=>{const n=state.players.length,o=state.orders&&state.orders[Math.floor(t/n)];return state.players[o?o[t%n]:t%n];};
-const cur=()=>playerAt(state.turn);
+const cur=()=>state.sd?state.players[state.sd.order[state.sd.i]]:playerAt(state.turn);
 const posName=n=>n+(/s$/i.test(n)?"'":"'s");
 
 function startGame(){
@@ -994,7 +997,7 @@ function startGame(){
   state.rounds=setup.per; state.roundCats=planTopics(setup.cats,state.rounds);
   state.roundModes=planModes(setup.types,state.rounds); state.mixed=setup.types.length>1;
   state.orders=planOrders(players.length,state.rounds,setup.shuffle);
-  state.skipLimit=setup.skip?setup.skips:null;   // null: no skipping; 0: no limit (still one a turn); n: n per game
+  state.skipLimit=setup.skip?setup.skips:null; state.shuffle=setup.shuffle;   // null: no skipping; 0: no limit (still one a turn); n: n per game
   showRound();
 }
 
@@ -1021,10 +1024,10 @@ function planModes(types,rounds){
   if(rounds%2&&Math.random()<.5) out=out.map(m=>m==="mc"?"open":"mc");
   return out;
 }
-const roundMode=()=>(state.roundModes&&state.roundModes[state.round-1])||"mc";
+const roundMode=()=>state.sd?state.sd.mode:(state.roundModes&&state.roundModes[state.round-1])||"mc";
 const MODE_NAME={mc:"Multiple choice",open:"Open answer"};
 /* The current round's topic. Falls back to a random chosen topic for games saved before rounds had topics. */
-const roundCat=()=>{ if(!state.roundCats) state.roundCats=planTopics(setup.cats.length?setup.cats:Object.keys(CATS),state.rounds||setup.per);
+const roundCat=()=>{ if(state.sd) return state.sd.cat; if(!state.roundCats) state.roundCats=planTopics(setup.cats.length?setup.cats:Object.keys(CATS),state.rounds||setup.per);
   return state.roundCats[state.round-1]||state.roundCats[0]; };
 
 function nextQuestion(first,prefix,delay){
@@ -1070,6 +1073,13 @@ const LINES={
   last:["Last question!","Here comes the very last question!","This is the final question!"],
   end:["That's the end of the game!","And that was the last question!","Pencils down, that's the game!"],
   win:["And the winner is {name}, with {pts}! Well played, everyone.","{name} wins with {pts}! What a game!","Congratulations, {name}! You win with {pts}.","Hooray for {name}, our champion, with {pts}!"],
+  sdStart:["It's a tie! {name} are level on {pts}. Time for sudden death!","We have a tie at the top! {name} are on {pts} each. It's sudden death!"],
+  sdRules:["Everyone answers one question. If you miss it and someone else gets it right, you're out."],
+  sdOut:["{name} {verb} out!","Bad luck, {name}. That's you out!"],
+  sdAllRight:["Everyone got it right! We go again.","All correct! Still level, so we go again."],
+  sdAllWrong:["Nobody got that one! We go again.","No one got it, so we go again."],
+  sdRound:["Sudden death, round {n}.","On to sudden death round {n}."],
+  sdWin:["{name} wins it in sudden death! Well played, everyone.","And {name} takes the crown in sudden death! What a finish!"],
   draw:["It's a draw between {name}, with {pts} each!","We have a tie! {name} share the crown with {pts} each!"]
 };
 const lastLine={};
@@ -1084,7 +1094,7 @@ const orList=o=>`${o.slice(0,-1).join(", ")}, or ${o[o.length-1]}`;
 function readQuestion(prefix,delay){
   const p=cur(),q=state.q,parts=[];
   if(prefix) parts.push(prefix);
-  if(state.turn===state.total-1&&state.total>2) parts.push(line("last"));
+  if(!state.sd&&state.turn===state.total-1&&state.total>2) parts.push(line("last"));
   parts.push(line("turn",{name:p.name}));
   if(q.e||q.svg) parts.push(line("look"));
   parts.push(q.say||q.q);
@@ -1094,7 +1104,9 @@ function readQuestion(prefix,delay){
 
 /* Records the answer and plays the matching sound and effects. Returns the streak length when it's worth a mention. */
 function score(correct){
-  const p=cur(); p.answered++;
+  const p=cur();
+  if(state.sd){ state.sd.res[state.players.indexOf(p)]=correct; if(correct){Sfx.right();Fx.burst(60);} else Sfx.wrong(); return 0; }
+  p.answered++;
   if(correct){
     p.score++; p.streak++; p.best=Math.max(p.best,p.streak); p.r=clamp(p.r+.4,1,5);
     Sfx.right(); Fx.burst(p.streak>=3?110:60);
@@ -1103,17 +1115,78 @@ function score(correct){
   return 0;
 }
 function advance(prefix,delay){
+  if(state.sd){ state.sd.i++; state.skipped=false;
+    if(state.sd.i<state.sd.order.length) nextQuestion(false,prefix,delay); else sdResolve();
+    return; }
   state.turn++; state.skipped=false;
-  if(state.turn>=state.total){endGame(prefix);return;}
+  if(state.turn>=state.total){finishGame(prefix);return;}
   if(state.turn%state.players.length===0){showRound(prefix);return;}
   nextQuestion(false,prefix,delay);
 }
+/* ---------- Sudden death ----------
+   If the game ends with a tie at the top, the tied players go to sudden death, like a penalty shoot-out.
+   Each sudden-death round, every player still in answers one question, all on the same topic and type.
+   If some get it right and some miss, the ones who missed are out. If everyone gets it right, or everyone
+   misses, they go again. The last player left wins. Sudden-death answers don't change the scores.
+   p.sdKey ranks tied players: SD_IN while still in, or the sudden-death round they went out in. */
+const SD_IN=1000;
+const andList=a=>a.length<2?a.join(""):`${a.slice(0,-1).join(", ")} and ${a[a.length-1]}`;
+const ptsWord=n=>n===1?"1 point":`${n} points`;
+/* Ranking: score first, then how far a player got in sudden death. */
+const rankCmp=(a,b)=>(b.score-a.score)||((b.sdKey||0)-(a.sdKey||0));
+const ranked=()=>state.players.slice().sort(rankCmp);
+const topPlayers=()=>{const ps=ranked();return ps.filter(p=>rankCmp(p,ps[0])===0);};
+
+function finishGame(prefix){
+  const tied=state.players.length>1?topPlayers():[];
+  if(tied.length>1) startSuddenDeath(tied,prefix); else endGame(prefix);
+}
+function startSuddenDeath(tied,prefix){
+  tied.forEach(p=>p.sdKey=SD_IN);
+  state.sd={round:0,played:0,alive:tied.map(p=>state.players.indexOf(p)),cat:roundCat(),last:null};
+  sdRound(prefix);
+}
+function sdRound(prefix){
+  const sd=state.sd; sd.round++; sd.i=0; sd.res={};
+  sd.cat=pick(setup.cats.length>1?setup.cats.filter(c=>c!==sd.cat):setup.cats);
+  sd.mode=pick(setup.types);
+  sd.order=state.shuffle?shuffle(sd.alive):sd.alive.slice();
+  state.skipped=false;
+  state.screen="round"; render(); window.scrollTo(0,0); Sfx.round();
+  const alive=sd.alive.map(i=>state.players[i]), parts=[prefix];
+  if(sd.round===1){
+    parts.push(line("sdStart",{name:andList(alive.map(p=>p.name)),pts:ptsWord(alive[0].score)}));
+    parts.push(line("sdRules"));
+  } else {
+    parts.push(sdResultLine());
+    parts.push(line("sdRound",{n:sd.round}));
+  }
+  parts.push(line("roundTopic",{cat:CATS[sd.cat].name}));
+  if(setup.types.length>1) parts.push(line(sd.mode==="mc"?"roundMc":"roundOpen"));
+  parts.push(line("firstUp",{name:cur().name}));
+  Speech.say(parts,550);
+}
+function sdResultLine(){
+  const l=state.sd.last; if(!l) return "";
+  if(l.kind==="out") return line("sdOut",{name:andList(l.out.map(i=>state.players[i].name)),verb:l.out.length>1?"are":"is"});
+  return line(l.kind==="allRight"?"sdAllRight":"sdAllWrong");
+}
+function sdResolve(){
+  const sd=state.sd, right=sd.alive.filter(i=>sd.res[i]), wrong=sd.alive.filter(i=>!sd.res[i]);
+  sd.played++;
+  if(right.length&&wrong.length){ wrong.forEach(i=>state.players[i].sdKey=sd.round); sd.alive=right; sd.last={kind:"out",out:wrong}; }
+  else sd.last={kind:right.length?"allRight":"allWrong"};
+  if(sd.alive.length===1){ endGame(sdResultLine()); return; }
+  sdRound();
+}
+
 function endGame(prefix){
   state.screen="end"; render(); window.scrollTo(0,0);
-  const ps=state.players.slice().sort((a,b)=>b.score-a.score), top=ps[0].score, winners=ps.filter(p=>p.score===top);
+  const ps=ranked(), top=ps[0].score, winners=topPlayers();
   const pts=n=>n===1?"1 point":`${n} points`;
   let verdict;
   if(state.players.length===1) verdict=`You scored ${pts(top)} out of ${state.total}. ${top>0?"Nice work, "+ps[0].name+"!":"Have another go!"}`;
+  else if(winners.length===1&&state.sd) verdict=line("sdWin",{name:winners[0].name});
   else if(winners.length===1) verdict=line("win",{name:winners[0].name,pts:pts(top)});
   else verdict=line("draw",{name:winners.map(w=>w.name).join(" and "),pts:pts(top)});
   Sfx.win(); Fx.burst(180); setTimeout(()=>Fx.burst(120),700);
@@ -1136,7 +1209,7 @@ function minutesNote(){const n=setup.players.filter(p=>p.name.trim()).length||1;
   return `About ${Math.max(2,Math.round(n*setup.per*40/60))} minutes with ${n} player${n>1?"s":""}.`;}
 
 /* Setup is an intro screen, then four steps. Settings save as they change, so Back never loses anything. */
-const VERSION="2.0";   // bump with every change, so it's clear which version is on the phone
+const VERSION="2.1";   // bump with every change, so it's clear which version is on the phone
 const STEPS=[["players","Players"],["topics","Topics"],["questions","Questions"],["options","Game options"]];
 function renderSetup(){
   if(!STEPS.some(x=>x[0]===ui.step)) return renderIntro();
@@ -1237,13 +1310,20 @@ function scoresHTML(){
 
 /* Skips: off, a set number per player per game, or no limit. A replacement question can never be skipped. */
 const skipsLeft=p=>state.skipLimit?state.skipLimit-(p.skips||0):Infinity;
-const canSkip=()=>state.skipLimit!=null&&!state.skipped&&skipsLeft(cur())>0;
+const canSkip=()=>!state.sd&&state.skipLimit!=null&&!state.skipped&&skipsLeft(cur())>0;
 function skipHTML(){
-  if(state.skipLimit==null) return "";
+  if(state.sd||state.skipLimit==null) return "";
   if(state.skipped) return `<span class="note">Skip used</span>`;
   const left=skipsLeft(cur());
   if(left<=0) return `<span class="note">No skips left</span>`;
   return `<button class="btn btn-ghost btn-small" data-a="skip">Skip this question${state.skipLimit?` (${left} left)`:""}</button>`;
+}
+
+function nextLabel(){
+  const nx=state.sd?(state.sd.order[state.sd.i+1]!=null?state.players[state.sd.order[state.sd.i+1]]:null)
+                   :(state.turn+1<state.total?playerAt(state.turn+1):null);
+  if(nx) return `Next: ${nx.av} ${esc(nx.name)}`;
+  return state.sd?"See who's through ▶":"See the scores 🏆";
 }
 
 function renderPlay(){
@@ -1260,7 +1340,7 @@ function renderPlay(){
     if(state.phase==="done"){
       const right=state.opts[state.picked]===q.a;
       body+=`<div class="result ${right?"ok":"no"}" role="status">${esc(state.feedback||(right?"Correct!":`It's ${q.a}.`))}${right?" 🎉":""}</div>
-        <button class="btn btn-main" data-a="next">${state.turn+1>=state.total?"See the scores 🏆":`Next: ${playerAt(state.turn+1).av} ${esc(playerAt(state.turn+1).name)}`}</button>`;
+        <button class="btn btn-main" data-a="next">${nextLabel()}</button>`;
     }
   } else {
     if(state.phase==="ask"){
@@ -1274,7 +1354,7 @@ function renderPlay(){
   $app.innerHTML=`
   <header class="bar">${scoresHTML()}<button class="btn btn-ghost btn-small" data-a="quit">${ui.quitArm?"Tap again to end":"End game"}</button></header>
   <main class="card" style="${catVars(cat)}">
-    <div class="meta"><span class="tag"><span aria-hidden="true">${CATS[cat].icon}</span> ${CATS[cat].name}</span><span class="count">Question ${state.turn+1} of ${state.total}</span></div>
+    <div class="meta"><span class="tag"><span aria-hidden="true">${CATS[cat].icon}</span> ${CATS[cat].name}</span><span class="count">${state.sd?`Sudden death · round ${state.sd.round}`:`Question ${state.turn+1} of ${state.total}`}</span></div>
     <h2 class="turn"><span class="a" aria-hidden="true">${p.av}</span>${esc(posName(p.name))} turn!</h2>
     ${pic}
     <p class="q">${esc(q.q)}</p>
@@ -1288,16 +1368,18 @@ function renderPlay(){
 
 /* Players ranked by score; tied players share a place. Used at halfway and at the end. */
 function ranksHTML(){
-  const ps=state.players.slice().sort((a,b)=>b.score-a.score);
+  const ps=ranked(), stillIn=ps.filter(p=>p.sdKey>=SD_IN).length;
+  const sdNote=p=>!p.sdKey?"":p.sdKey>=SD_IN?(stillIn===1?" · won sudden death":""):` · out in sudden death round ${p.sdKey}`;
   let place=0,last=null;
-  return `<div class="podium">${ps.map((p,i)=>{ if(p.score!==last){place=i+1;last=p.score;}
+  return `<div class="podium">${ps.map((p,i)=>{ if(!last||rankCmp(p,last)!==0){place=i+1;last=p;}
     return `<div class="rank ${place===1?"first":""}"><span class="pos">${place}</span><span class="a" aria-hidden="true">${p.av}</span>
-      <div><div class="nm">${esc(p.name)}</div><div class="st">${p.score} of ${p.answered} right · best run ${p.best}</div></div>
+      <div><div class="nm">${esc(p.name)}</div><div class="st">${p.score} of ${p.answered} right · best run ${p.best}${sdNote(p)}</div></div>
       <span class="pts" aria-label="${p.score} points">${p.score}</span></div>`;}).join("")}</div>`;
 }
 
 /* Shown before each round. A round is one question for every player, all on the round's topic. */
 function renderRound(){
+  if(state.sd) return renderSuddenDeath();
   const r=state.round, total=state.rounds, first=playerAt(state.turn), cat=roundCat();
   const isFinal=r===total&&total>1, half=isHalfway();
   $app.innerHTML=`
@@ -1314,6 +1396,24 @@ function renderRound(){
   ${half?`<h2 class="halfh">Halfway scores</h2>${ranksHTML()}`:""}
   <button class="btn btn-main" data-a="go">Start round ${r} ▶</button>`;
 }
+function renderSuddenDeath(){
+  const sd=state.sd, first=cur(), cat=sd.cat, alive=sd.alive.map(i=>state.players[i]), l=sd.last;
+  const msg=sd.round===1?`Tied on ${ptsWord(alive[0].score)}! Everyone answers one question. Miss it while someone else gets it right, and you're out.`
+    :l.kind==="out"?`${esc(andList(l.out.map(i=>state.players[i].name)))} ${l.out.length>1?"are":"is"} out.`
+    :l.kind==="allRight"?"Everyone got it right, so you go again.":"Nobody got it, so you go again.";
+  $app.innerHTML=`
+  <header class="bar">${scoresHTML()}<button class="btn btn-ghost btn-small" data-a="quit">${ui.quitArm?"Tap again to end":"End game"}</button></header>
+  <section class="roundcard" aria-live="polite">
+    <span class="rk">Sudden death${sd.round>1?` · round ${sd.round}`:""}</span>
+    <div class="vs">${alive.map(p=>`<span><span aria-hidden="true">${p.av}</span> ${esc(p.name)}</span>`).join(`<span class="x">vs</span>`)}</div>
+    <p class="sdmsg">${msg}</p>
+    <span class="topic" style="${catVars(cat)}"><span class="i" aria-hidden="true">${CATS[cat].icon}</span>${CATS[cat].name}</span>
+    ${setup.types.length>1?`<span class="kind">${MODE_NAME[sd.mode]} round</span>`:""}
+    <span class="upnext">First up: <span class="a" aria-hidden="true">${first.av}</span> ${esc(first.name)}</span>
+  </section>
+  <button class="btn btn-main" data-a="go">${sd.round===1?"Start sudden death":"Go again"} ▶</button>`;
+}
+
 /* Halfway scores appear on the round screen after half the rounds, in games of more than 5 rounds with 2+ players. */
 const isHalfway=()=>state.rounds>5&&state.players.length>1&&state.round===Math.floor(state.rounds/2)+1;
 
@@ -1337,13 +1437,12 @@ function showRound(prefix){
 }
 
 function renderEnd(){
-  const ps=state.players.slice().sort((a,b)=>b.score-a.score);
-  const top=ps[0].score, winners=ps.filter(p=>p.score===top);
+  const ps=ranked(), winners=topPlayers();
   const head=state.players.length===1?`Well played, ${esc(ps[0].name)}!`:winners.length===1?`${winners[0].av} ${esc(winners[0].name)} wins!`:"It's a draw!";
   $app.innerHTML=`
   <div class="trophy" aria-hidden="true">🏆</div>
   <h1 class="endh">${head}</h1>
-  <p class="note" style="text-align:center">${state.total} questions played.</p>
+  <p class="note" style="text-align:center">${state.total} questions played${state.sd&&state.sd.played?`, then ${state.sd.played} round${state.sd.played>1?"s":""} of sudden death`:""}.</p>
   ${ranksHTML()}
   <div class="rowbtns"><button class="btn btn-main" data-a="again">Play again</button><button class="btn btn-ghost" data-a="setup">Change players</button></div>`;
 }
@@ -1400,7 +1499,7 @@ $app.addEventListener("click",e=>{
     case "judge": Speech.stop(); score(b.dataset.v==="1"); advance(null,700); break;
     case "quit":
       if(!ui.quitArm){ui.quitArm=true;render();clearTimeout(quitTimer);quitTimer=setTimeout(()=>{if(ui.quitArm){ui.quitArm=false;if(state&&(state.screen==="play"||state.screen==="round"))render();}},3000);}
-      else {ui.quitArm=false;Speech.stop();if(state.turn>0){state.total=state.turn;endGame();}else{state=null;render();}}
+      else {ui.quitArm=false;Speech.stop();if(state.sd)endGame();else if(state.turn>0){state.total=state.turn;endGame();}else{state=null;render();}}
       break;
   }
 });
