@@ -176,12 +176,23 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
   background:var(--ink);color:#FFFFFF;font-family:var(--display);font-weight:600;font-size:1.35rem;padding:12px 22px;border-radius:999px;transition:opacity .2s, transform .25s;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
 .shake{animation:shake .45s}
+/* "Leave the game?" box, shown when a stray swipe or the back button tries to leave mid-game */
+.leave{border:0;border-radius:28px;padding:22px;width:min(420px, calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:0 20px 50px rgba(43,27,74,.35)}
+.leave::backdrop{background:rgba(43,27,74,.55)}
+.leave h2{font-size:1.6rem;color:var(--t2)}
+.leave p{margin:10px 0 18px}
+.leave .btn{font-size:1.1rem}
 @keyframes pop{from{transform:scale(.94);opacity:.4}to{transform:scale(1);opacity:1}}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
 </style>
 
 <div id="app"></div>
+<dialog id="leave" class="leave" aria-labelledby="leave-h">
+  <h2 id="leave-h">Leave the game?</h2>
+  <p>Going back ends this game, and the scores will be lost.</p>
+  <div class="rowbtns"><button class="btn btn-main" data-l="stay" autofocus>Keep playing</button><button class="btn btn-ghost" data-l="leave">Leave game</button></div>
+</dialog>
 
 <script>
 /* ============================================================
@@ -1034,26 +1045,17 @@ function nextQuestion(first,prefix,delay){
    Each moment has several ways of saying it. {name}, {a}, {cat}, {n} and {pts} are filled in.
    The host never uses the same line twice in a row for the same moment. */
 const LINES={
-  turn:["{name}, you're up next.","Over to you, {name}!","Your turn, {name}!","Here's one for you, {name}.","Next up, it's {name}!",
-    "Ready, {name}? Here we go.","{name}, this one's all yours.","Right then, {name}, let's see what you know.","Okay {name}, put your thinking cap on."],
-  look:["Have a look at the picture.","Take a good look at this.","Look closely."],
+  turn:["{name}."],   // just the name: the question follows straight on
   options:["Is it {list}?","Your choices are {list}.","Is it {list}? Have a think."],
   right:["Correct! Well done, {name}.","Yes! Brilliant, {name}!","That's right! Nice one.","Spot on, {name}!","Smashed it!","Ooh, very good!",
     "Top marks, {name}!","That's the one!","Correct! Clever clogs.","Nailed it, {name}!"],
   wrong:["Not quite. The answer is {a}.","Oh, so close! It was {a}.","Unlucky, {name}. The answer is {a}.","Ooh, not this time. It's {a}.",
     "Good try! The right answer is {a}.","Oh no! It was {a}."],
-  reveal:["The answer is {a}.","And the answer is... {a}!","It's {a}!","Drum roll please... {a}!","The answer we were looking for is {a}."],
+  reveal:["It's {a}.","The answer is {a}.","{a}!"],
   skip:["Let's try a different one.","Okay, here's another one.","No problem. New question!"],
-  round1:["Round one! Let's get started.","Welcome to round one!","Here we go, round one!"],
-  round:["Round {n}!","Here comes round {n}!","On to round {n}!","Get ready for round {n}!"],
-  finalRound:["It's the final round!","Last round, everybody!","Here comes the final round!"],
-  roundMc:["It's a multiple choice round.","This is a multiple choice round, so you'll get some options.","Multiple choice this time."],
-  roundOpen:["No options this round, just say your answer.","It's an open round, so say your answer out loud.","This round there are no options. Just say your answer."],
-  roundTopic:["This round is all about {cat}.","This round's topic is {cat}.","It's {cat} this round."],
   half:["We're halfway there! Let's check the scores.","Halfway through! Here's how everyone's doing.","That's half the quiz done! Time for the scores."],
   leader:["{name} is in the lead with {pts}.","{name} is out in front with {pts}.","{name} is top of the table with {pts}."],
   level:["It's neck and neck! {name} are level on {pts}.","It's a tie at the top! {name} are on {pts} each."],
-  firstUp:["{name} goes first.","First up, it's {name}.","{name}, you're starting us off."],
   last:["Last question!","Here comes the very last question!","This is the final question!"],
   end:["That's the end of the game!","And that was the last question!","Pencils down, that's the game!"],
   win:["And the winner is {name}, with {pts}! Well played, everyone.","{name} wins with {pts}! What a game!","Congratulations, {name}! You win with {pts}.","Hooray for {name}, our champion, with {pts}!"],
@@ -1062,7 +1064,6 @@ const LINES={
   sdOut:["{name} {verb} out!","Bad luck, {name}. That's you out!"],
   sdAllRight:["Everyone got it right! We go again.","All correct! Still level, so we go again."],
   sdAllWrong:["Nobody got that one! We go again.","No one got it, so we go again."],
-  sdRound:["Sudden death, round {n}.","On to sudden death round {n}."],
   sdWin:["{name} wins it in sudden death! Well played, everyone.","And {name} takes the crown in sudden death! What a finish!"],
   draw:["It's a draw between {name}, with {pts} each!","We have a tie! {name} share the crown with {pts} each!"]
 };
@@ -1080,7 +1081,6 @@ function readQuestion(prefix,delay){
   if(prefix) parts.push(prefix);
   if(!state.sd&&state.turn===state.total-1&&state.total>2) parts.push(line("last"));
   parts.push(line("turn",{name:p.name}));
-  if(q.e||q.svg) parts.push(line("look"));
   parts.push(q.say||q.q);
   if(state.mode==="mc") parts.push(line("options",{list:orList(state.opts)}));
   Speech.say(parts,delay);
@@ -1143,11 +1143,8 @@ function sdRound(prefix){
     parts.push(line("sdRules"));
   } else {
     parts.push(sdResultLine());
-    parts.push(line("sdRound",{n:sd.round}));
   }
-  parts.push(line("roundTopic",{cat:CATS[sd.cat].name}));
-  if(setup.types.length>1) parts.push(line(sd.mode==="mc"?"roundMc":"roundOpen"));
-  parts.push(line("firstUp",{name:cur().name}));
+  parts.push(`Round ${sd.round}: ${CATS[sd.cat].name}.`);   // the card shows the type and who's first
   Speech.say(parts,550);
 }
 function sdResultLine(){
@@ -1182,7 +1179,40 @@ const $app=document.getElementById("app");
 const ICON_SPEAK=`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>`;
 const catVars=k=>`--c:var(--${k});--ci:var(--${k}-ink)`;
 
+/* Back-swipe guard. A stray swipe while passing the phone round used to go "back" and lose the game.
+   While a game is on, an extra history entry sits on top of the page: going back lands on it instead of leaving,
+   and the game asks whether to leave. The entry is taken away again when the game ends. */
+const Guard={armed:false,skip:0,
+  inGame(){ return !!state&&(state.screen==="play"||state.screen==="round"); },
+  push(){ try{ history.pushState({fqg:1},""); this.armed=true; }catch(e){} },
+  sync(){
+    if(this.inGame()){ if(!this.armed) this.push(); return; }
+    const d=document.getElementById("leave"); if(d&&d.open) d.close();
+    if(this.armed){ this.armed=false; this.skip++; try{ history.back(); }catch(e){ this.skip--; } }
+  },
+  onPop(){
+    if(this.skip){ this.skip--; return; }      // our own history.back() after the game ended
+    if(!this.armed) return;
+    this.armed=false;
+    if(!this.inGame()) return;
+    this.push(); this.ask();
+  },
+  ask(){
+    const d=document.getElementById("leave"); if(!d||d.open) return;
+    if(d.showModal) d.showModal(); else d.setAttribute("open","");
+  }
+};
+window.addEventListener("popstate",()=>Guard.onPop());
+/* Reload, closing the tab or typing a new address: the browser's own "Leave site?" box (not shown by every browser). */
+window.addEventListener("beforeunload",e=>{ if(Guard.inGame()){ e.preventDefault(); e.returnValue=""; } });
+document.getElementById("leave").addEventListener("click",e=>{
+  const d=e.currentTarget, b=e.target.closest("[data-l]"); if(!b) return;
+  if(d.close) d.close(); else d.removeAttribute("open");
+  if(b.dataset.l==="leave"){ Speech.stop(); state=null; ui.step="intro"; render(); window.scrollTo(0,0); }
+});
+
 function render(){
+  Guard.sync();
   if(!state||state.screen==="setup") return renderSetup();
   if(state.screen==="play") return renderPlay();
   if(state.screen==="end") return renderEnd();
@@ -1193,7 +1223,7 @@ function minutesNote(){const n=setup.players.filter(p=>p.name.trim()).length||1;
   return `About ${Math.max(2,Math.round(n*setup.per*40/60))} minutes with ${n} player${n>1?"s":""}.`;}
 
 /* Setup is an intro screen, then four steps. Settings save as they change, so Back never loses anything. */
-const VERSION="2.1";   // bump with every change, so it's clear which version is on the phone
+const VERSION="2.3";   // bump with every change, so it's clear which version is on the phone
 const STEPS=[["players","Players"],["topics","Topics"],["questions","Questions"],["options","Game options"]];
 function renderSetup(){
   if(!STEPS.some(x=>x[0]===ui.step)) return renderIntro();
@@ -1405,18 +1435,15 @@ function showRound(prefix){
   state.screen="round"; state.round=Math.floor(state.turn/state.players.length)+1;
   render(); window.scrollTo(0,0); Sfx.round();
   const parts=[prefix];
-  if(state.round===1) parts.push(line("round1"));
-  else if(state.round===state.rounds&&state.rounds>1) parts.push(line("finalRound"));
-  else parts.push(line("round",{n:state.round}));
-  parts.push(line("roundTopic",{cat:CATS[roundCat()].name}));
-  if(state.mixed) parts.push(line(roundMode()==="mc"?"roundMc":"roundOpen"));
+  /* One short line, e.g. "Round 3: Disney." The card shows the round type and who's first,
+     and the first player hears their name when their question is read. */
+  parts.push(`${state.round===state.rounds&&state.rounds>1?"Final round":"Round "+state.round}: ${CATS[roundCat()].name}.`);
   if(isHalfway()){
     const pts=n=>n===1?"1 point":`${n} points`;
     const ps=state.players.slice().sort((a,b)=>b.score-a.score), top=ps[0].score, leaders=ps.filter(p=>p.score===top);
     parts.push(line("half"));
     parts.push(leaders.length===1?line("leader",{name:leaders[0].name,pts:pts(top)}):line("level",{name:leaders.map(p=>p.name).join(" and "),pts:pts(top)}));
   }
-  if(state.players.length>1) parts.push(line("firstUp",{name:playerAt(state.turn).name}));
   Speech.say(parts,550);
 }
 
