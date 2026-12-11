@@ -131,6 +131,8 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .opt.no{background:var(--bad-bg);border-color:var(--bad);color:var(--bad-ink)}
 .opt.dim{background:var(--fade-bg);color:var(--muted);box-shadow:none}
 .opt[disabled]{cursor:default}
+.opt.gone{background:var(--fade-bg);color:var(--muted);box-shadow:none;text-decoration:line-through}
+.tools .right{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
 .reveal{background:var(--card);border:3px dashed var(--edge);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
 .reveal .ans{font-family:var(--display);font-weight:700;font-size:1.7rem;line-height:1.15}
 .judge{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -232,6 +234,30 @@ gk: [
 [1,"On what date is Christmas Day?","25th December","24th December","26th December","1st January"],
 [1,"What do you call a baby dog?","A puppy","A kitten","A calf","A lamb"],
 [1,"What colour do you get if you mix blue and yellow?","Green","Purple","Orange","Pink"],
+[1,"What colour is the grass?","Green","Blue","Red","Purple"],
+[1,"How many wheels does a bicycle have?","2","3","4","1"],
+[1,"What do you call a baby sheep?","A lamb","A calf","A kid","A foal"],
+[1,"What colour do you get if you mix red and white?","Pink","Orange","Purple","Grey"],
+[1,"Which day comes before Wednesday?","Tuesday","Thursday","Monday","Sunday"],
+[1,"What do you call a baby cow?","A calf","A lamb","A piglet","A chick"],
+[1,"What colour is a banana when it is ripe?","Yellow","Blue","Red","Purple"],
+[1,"How many sides does a triangle have?","3","4","5","2"],
+[1,"Which animal says 'moo'?","A cow","A sheep","A horse","A pig"],
+[1,"What do you wear on your feet inside your shoes?","Socks","Gloves","Scarves","Hats"],
+[1,"What do bees make?","Honey","Milk","Jam","Butter"],
+[1,"In the story, what did Jack swap the cow for?","Magic beans","A golden egg","A goose","A harp"],
+[1,"What does a red traffic light tell cars to do?","Stop","Go","Speed up","Turn left"],
+[1,"How many little pigs are there in the fairy tale?","3","2","4","7"],
+[1,"Which season comes after winter?","Spring","Summer","Autumn","Monsoon"],
+[1,"What do you call a baby horse?","A foal","A calf","A cub","A kid"],
+[1,"Which fruit is red and often grows on trees in an orchard?","An apple","A banana","A lemon","A coconut",1],
+[1,"What colour is a fire engine in the UK?","Red","Yellow","Green","Blue"],
+[1,"Which animal has a very long trunk?","An elephant","A giraffe","A hippo","A rhino"],
+[1,"What do you use to brush your teeth?","A toothbrush","A hairbrush","A paintbrush","A sponge"],
+[1,"In the fairy tale, who ate the three bears' porridge?","Goldilocks","Little Red Riding Hood","Rapunzel","Cinderella"],
+[1,"How many legs does a dog have?","4","2","6","8"],
+[1,"What do you call the meal you usually eat in the middle of the day?","Lunch","Breakfast","Supper","Elevenses"],
+[1,"Which bird is a symbol of Christmas cards and has a red chest?","A robin","A pigeon","A crow","A swan"],
 [2,"How many hours are there in a day?","24","12","20","48"],
 [2,"What is the name of the great bell in the clock tower at the Houses of Parliament?","Big Ben","Big Tom","Great Paul","Old Bell"],
 [2,"How many players does a football team have on the pitch?","11","9","10","12"],
@@ -246,6 +272,32 @@ gk: [
 [2,"Which famous toy bricks come from Denmark?","LEGO","K'NEX","Meccano","Mega Bloks"],
 [2,"Who wrote Charlie and the Chocolate Factory?","Roald Dahl","David Walliams","J.K. Rowling","Enid Blyton"],
 [2,"What sport does Emma Raducanu play?","Tennis","Golf","Swimming","Gymnastics"],
+[2,"How many days are there in a fortnight?","14","10","7","21"],
+[2,"What is the name of the green ogre who lives in a swamp in a DreamWorks film?","Shrek","Gru","Donkey","Fiona"],
+[2,"Which shape has four equal sides and four right angles?","A square","A triangle","A circle","A pentagon"],
+[2,"Which month has the fewest days?","February","April","June","November"],
+[2,"How many sides does a hexagon have?","6","5","7","8"],
+[2,"What do you call someone who flies a plane?","A pilot","A captain","A sailor","A driver"],
+[2,"Which sport is played at Wimbledon?","Tennis","Golf","Cricket","Football"],
+[2,"How many players are on a netball team on court?","7","5","6","11"],
+[2,"Who wrote The Gruffalo?","Julia Donaldson","Roald Dahl","David Walliams","J.K. Rowling"],
+[2,"In The Gruffalo, which animal walks through the deep dark wood?","A mouse","A fox","An owl","A snake"],
+[2,"What colour is an emerald?","Green","Red","Blue","Yellow"],
+[2,"Which superhero is known as the Caped Crusader and lives in Gotham City?","Batman","Superman","Spider-Man","Iron Man"],
+[2,"What does Spider-Man shoot from his wrists?","Webs","Lasers","Water","Fire"],
+[2,"Who wrote Matilda?","Roald Dahl","David Walliams","Enid Blyton","Jacqueline Wilson"],
+[2,"In Roald Dahl's book, what does the BFG stand for?","Big Friendly Giant","Big Funny Giant","Brave Friendly Giant","Big Fierce Giant"],
+[2,"Which famous wizard is the head of Hogwarts in the first Harry Potter book?","Albus Dumbledore","Severus Snape","Gandalf","Merlin"],
+[2,"What is the name of Harry Potter's best friend with red hair?","Ron Weasley","Neville Longbottom","Draco Malfoy","Fred Weasley"],
+[2,"Which sport uses a bat, a ball and wickets?","Cricket","Baseball","Tennis","Hockey"],
+[2,"What do you call a person who mends teeth?","A dentist","A vet","A doctor","An optician"],
+[2,"What do you call a doctor for animals?","A vet","A dentist","A nurse","A chemist"],
+[2,"How many seconds are there in a minute?","60","100","30","24"],
+[2,"What is the name of Peppa Pig's little brother?","George","Richard","Danny","Pedro"],
+[2,"Which game piece in chess can only move diagonally?","The bishop","The rook","The knight","The king"],
+[2,"Which Christmas character has a red nose?","Rudolph","Dasher","Comet","Blitzen"],
+[2,"How many colours are there in a rainbow?","7","5","6","8"],
+[2,"What do Brits traditionally eat with fish at the seaside?","Chips","Rice","Pasta","Beans"],
 [3,"What does BBC stand for?","British Broadcasting Corporation","British Broadcast Channel","British Television Corporation","Broadcasting Britain Company"],
 [3,"How many sides does a 50p coin have?","7","6","8","5"],
 [3,"Which famous detective lived at 221B Baker Street?","Sherlock Holmes","Hercule Poirot","Miss Marple","Inspector Morse"],
@@ -264,6 +316,34 @@ gk: [
 [3,"What is the name of Harry Potter's owl?","Hedwig","Errol","Hermes","Pigwidgeon"],
 [3,"What is the address of the Prime Minister's official home in London?","10 Downing Street","1 Downing Street","10 Whitehall","221B Baker Street"],
 [3,"What is the name of the tunnel under the sea between England and France?","The Channel Tunnel","The Dover Tunnel","The Euro Link","The Strait Tunnel"],
+[3,"Which famous ship sank on its first voyage in 1912?","The Titanic","The Mary Rose","The Cutty Sark","HMS Victory"],
+[3,"How many players are there in a basketball team on court?","5","6","7","11"],
+[3,"Which sport is played at Twickenham Stadium?","Rugby union","Football","Cricket","Tennis"],
+[3,"Which children's author wrote The Famous Five?","Enid Blyton","Roald Dahl","C.S. Lewis","Beatrix Potter"],
+[3,"Who wrote The Tale of Peter Rabbit?","Beatrix Potter","A.A. Milne","Enid Blyton","Lewis Carroll"],
+[3,"Who wrote Winnie-the-Pooh?","A.A. Milne","Beatrix Potter","Kenneth Grahame","Roald Dahl"],
+[3,"In The Lion, the Witch and the Wardrobe, what is the name of the lion?","Aslan","Mufasa","Simba","Leo"],
+[3,"Who wrote Alice's Adventures in Wonderland?","Lewis Carroll","Charles Dickens","C.S. Lewis","Roald Dahl"],
+[3,"How many rings are there on the Olympic flag?","5","4","6","7"],
+[3,"Francis Drake sailed round the world in the Golden Hind in the reign of which queen?","Elizabeth I","Victoria","Mary I","Anne"],
+[3,"Which ancient people built the pyramids?","The Egyptians","The Romans","The Greeks","The Vikings"],
+[3,"What did the Romans call Britain?","Britannia","Gaul","Hibernia","Caledonia"],
+[3,"Which explorers sailed from Scandinavia in longships to raid Britain?","The Vikings","The Romans","The Normans","The Saxons"],
+[3,"What is the name of the queen of the Iceni who fought the Romans?","Boudica","Cleopatra","Matilda","Victoria"],
+[3,"How many sides does a stop sign have?","8","6","4","10"],
+[3,"In which sport could you get a hole in one?","Golf","Snooker","Darts","Bowls"],
+[3,"What is the top score with three darts?","180","150","100","200"],
+[3,"How many balls are on a snooker table at the start, including the white?","22","16","15","21"],
+[3,"What is the name of Sherlock Holmes's friend who tells his stories?","Dr Watson","Inspector Lestrade","Moriarty","Mycroft"],
+[3,"Which Doctor Who villains shout 'Exterminate!'?","The Daleks","The Cybermen","The Weeping Angels","The Sontarans"],
+[3,"In Doctor Who, what is the Doctor's time machine called?","The TARDIS","The DeLorean","The Enterprise","The Millennium Falcon"],
+[3,"Which famous nurse was known as the Lady with the Lamp?","Florence Nightingale","Mary Seacole","Edith Cavell","Grace Darling"],
+[3,"How many years are in a millennium?","1,000","100","10,000","500"],
+[3,"How many sides does a pentagon have?","5","6","4","8"],
+[3,"Which jewel is red?","A ruby","A sapphire","An emerald","A diamond"],
+[3,"In which Shakespeare play does the line 'To be, or not to be' appear?","Hamlet","Macbeth","Othello","King Lear"],
+[3,"Who was caught guarding the gunpowder under the Houses of Parliament in 1605?","Guy Fawkes","Robert Catesby","Oliver Cromwell","Walter Raleigh"],
+[3,"Which giant observation wheel stands on London's South Bank?","The London Eye","The Shard","The Gherkin","Tower Bridge"],
 [4,"How many pieces does each player have at the start of a game of chess?","16","12","18","20"],
 [4,"In which year did the Titanic sink?","1912","1905","1918","1923"],
 [4,"What was the name of Henry VIII's warship that sank in 1545?","The Mary Rose","The Golden Hind","HMS Victory","The Cutty Sark"],
@@ -279,6 +359,28 @@ gk: [
 [4,"In which town was William Shakespeare born?","Stratford-upon-Avon","Bath","Oxford","Canterbury"],
 [4,"What is a group of owls called?","A parliament","A murder","A colony","A gaggle"],
 [4,"Which famous author created Hercule Poirot?","Agatha Christie","Arthur Conan Doyle","Ian Fleming","Enid Blyton"],
+[4,"Which king was beheaded in 1649 after the English Civil War?","Charles I","Charles II","James I","Henry VIII"],
+[4,"Who painted The Starry Night?","Vincent van Gogh","Claude Monet","Pablo Picasso","Leonardo da Vinci"],
+[4,"Who painted the ceiling of the Sistine Chapel?","Michelangelo","Leonardo da Vinci","Raphael","Donatello"],
+[4,"Who was the first person to fly solo across the Atlantic without stopping?","Charles Lindbergh","Amelia Earhart","The Wright brothers","Amy Johnson"],
+[4,"In which year did England win the football World Cup?","1966","1970","1990","1958"],
+[4,"Who wrote Pride and Prejudice?","Jane Austen","Charlotte Brontë","Emily Brontë","George Eliot"],
+[4,"Who wrote the Narnia books?","C.S. Lewis","J.R.R. Tolkien","Philip Pullman","Roald Dahl"],
+[4,"Who wrote The Hobbit?","J.R.R. Tolkien","C.S. Lewis","Terry Pratchett","J.K. Rowling"],
+[4,"What was the name of the ship the Pilgrims sailed to America in 1620?","The Mayflower","The Endeavour","The Golden Hind","The Santa Maria"],
+[4,"How many squares does a Rubik's Cube have on each face?","9","4","12","16"],
+[4,"Which Egyptian boy king's tomb was found by Howard Carter in 1922?","Tutankhamun","Ramesses II","Cleopatra","Akhenaten"],
+[4,"In which year did the first person land on the Moon?","1969","1959","1972","1965"],
+[4,"Which English king was killed at the Battle of Hastings?","Harold II","William I","Edward the Confessor","Alfred the Great"],
+[4,"Who was Prime Minister of the UK for most of the Second World War?","Winston Churchill","Neville Chamberlain","Clement Attlee","Margaret Thatcher"],
+[4,"What is the name of the famous race between Oxford and Cambridge rowing crews?","The Boat Race","The Regatta","The Henley Cup","The Varsity Row"],
+[4,"Which horse race is held at Aintree each spring?","The Grand National","The Derby","Royal Ascot","The Gold Cup"],
+[4,"How many points is a try worth in rugby union?","5","3","4","7"],
+[4,"In which city was the first modern Olympic Games held in 1896?","Athens","Paris","London","Rome"],
+[4,"What is the name of King Arthur's famous sword?","Excalibur","Durendal","Glamdring","Andúril"],
+[4,"What is a group of lions called?","A pride","A pack","A herd","A troop"],
+[4,"In which board game do you try to work out who did the murder, where and with what?","Cluedo","Monopoly","Risk","Scrabble"],
+[4,"Which famous running race goes through the streets of London each spring?","The London Marathon","The Great North Run","The Grand Prix","The Boat Race"],
 [5,"In which year was the first Harry Potter book published in the UK?","1997","1995","1999","2001"],
 [5,"How many tiles are in a standard double-six set of dominoes?","28","24","32","36"],
 [5,"How many points is the letter Z worth in English Scrabble?","10","8","5","12"],
@@ -289,7 +391,27 @@ gk: [
 [5,"In cricket, what is it called when a batter is out without scoring?","A duck","A love","A nil","An egg"],
 [5,"What is the name of the Royal Navy flagship Nelson commanded at Trafalgar?","HMS Victory","HMS Belfast","HMS Warrior","HMS Ark Royal"],
 [5,"Which Roman emperor ordered a wall to be built across northern England?","Hadrian","Julius Caesar","Nero","Claudius"],
-[5,"How many people sit in the jury at a Crown Court trial in England?","12","10","9","15"]
+[5,"How many people sit in the jury at a Crown Court trial in England?","12","10","9","15"],
+[5,"What is the official name of the tower that holds Big Ben?","The Elizabeth Tower","The Victoria Tower","The Albert Tower","The Westminster Tower"],
+[5,"What is a group of geese on the ground called?","A gaggle","A skein","A flock","A murmuration"],
+[5,"Which artist cut off part of his own ear?","Vincent van Gogh","Pablo Picasso","Salvador Dalí","Claude Monet"],
+[5,"Which Tudor king founded the Church of England?","Henry VIII","Henry VII","Edward VI","James I"],
+[5,"Who was the first Tudor king of England?","Henry VII","Henry VIII","Richard III","Edward IV"],
+[5,"Which battle in 1815 ended Napoleon's rule?","Waterloo","Trafalgar","Austerlitz","Agincourt"],
+[5,"Which Roman general first invaded Britain in 55 BC?","Julius Caesar","Claudius","Hadrian","Augustus"],
+[5,"How many players are on an ice hockey team on the ice, including the goalie?","6","5","7","11"],
+[5,"Which author created the detective Miss Marple?","Agatha Christie","Dorothy L. Sayers","Arthur Conan Doyle","P.D. James"],
+[5,"What is the name of the London theatre linked with Shakespeare, rebuilt in 1997?","The Globe","The Old Vic","The Palladium","The Rose"],
+[5,"In which year did Queen Victoria die?","1901","1891","1910","1899"],
+[5,"Which famous diary was written by a Jewish girl hiding in Amsterdam in the Second World War?","The Diary of Anne Frank","The Diary of Samuel Pepys","Goodnight Mister Tom","The Secret Garden"],
+[5,"Who wrote the diary describing the Great Fire of London in 1666?","Samuel Pepys","John Evelyn","Christopher Wren","Isaac Newton"],
+[5,"Which architect designed St Paul's Cathedral after the Great Fire of London?","Sir Christopher Wren","Inigo Jones","Isambard Kingdom Brunel","John Nash"],
+[5,"Which engineer built the Clifton Suspension Bridge and the Great Western Railway?","Isambard Kingdom Brunel","George Stephenson","Thomas Telford","James Watt"],
+[5,"What was the name of George Stephenson's famous early steam locomotive of 1829?","Rocket","Flying Scotsman","Mallard","Puffing Billy"],
+[5,"How many pawns does each player start with in chess?","8","6","10","16"],
+[5,"In which year did women in the UK first get the vote, for some women over 30?","1918","1928","1900","1945"],
+[5,"Which suffragette leader founded the Women's Social and Political Union?","Emmeline Pankhurst","Emily Davison","Millicent Fawcett","Sylvia Pankhurst"],
+[5,"What is a baby kangaroo called?","A joey","A kit","A cub","A pup"]
 ],
 geo: [
 [1,"What is the capital city of England?","London","Manchester","Birmingham","Liverpool"],
@@ -313,6 +435,24 @@ geo: [
 [1,"Where does this animal usually live?","In the desert","In the jungle","In the Arctic","In the sea",1,"🐪"],
 [1,"In which country do these animals live in the wild?","Australia","China","India","Brazil",1,"🐨"],
 [1,"What do we call this kind of mountain?","A volcano","A glacier","A hill","A cliff",1,"🌋"],
+[1,"What do we call a big area of land covered with lots of trees?","A forest","A desert","A beach","A field"],
+[1,"What do we call the sandy or pebbly place where the land meets the sea?","A beach","A cliff","A field","A cave"],
+[1,"What do we call huge lumps of ice floating in very cold seas?","Icebergs","Islands","Waves","Glaciers"],
+[1,"In which country would you find the city of Paris?","France","Spain","Italy","Germany"],
+[1,"What is the white stuff found on the tops of very high mountains?","Snow","Sand","Salt","Chalk"],
+[1,"What do we call a town by the sea where ships load and unload, like Dover?","A port","A farm","A forest","A desert"],
+[1,"What do we call a hole in a hill or cliff that you can walk into?","A cave","A tunnel","A valley","A lake"],
+[1,"What do we call a large amount of water with land all the way around it?","A lake","An ocean","A river","A puddle"],
+[1,"Which country is famous for the city of New York?","The USA","Canada","England","Australia"],
+[1,"On a compass, which direction is opposite east?","West","North","South","Up"],
+[1,"Which is bigger: a city or a village?","A city","A village","They are the same size","A hamlet",1],
+[1,"Which of these is a hot, sandy place?","The Sahara Desert","Antarctica","The North Pole","Iceland",1],
+[1,"Which of these animals would you find in Africa in the wild?","The lion","The polar bear","The kangaroo","The penguin",1],
+[1,"What do we call the land at the bottom between two hills or mountains?","A valley","A peak","A cliff","A ridge"],
+[1,"Which country do people call the Emerald Isle because it is so green?","Ireland","Iceland","England","Greenland"],
+[1,"Which city is home to Buckingham Palace?","London","Edinburgh","Manchester","Cardiff"],
+[1,"Which of these places is the wettest?","A rainforest","A desert","A sand dune","The Moon",1],
+[1,"In which country do people celebrate Saint Patrick's Day as their national day?","Ireland","Scotland","Wales","England"],
 [2,"What do we call the line on a map where one country ends and another begins?","A border","A coast","A road","A hedge"],
 [2,"In which direction does the Sun rise?","East","West","North","South"],
 [2,"What do we call a book full of maps?","An atlas","A dictionary","A diary","A journal"],
@@ -339,6 +479,24 @@ geo: [
 [2,"Which American state is home to Hollywood?","California","Florida","Texas","New York"],
 [2,"In which city would you find this famous statue?","New York","Washington, D.C.","Paris","Los Angeles",1,"🗽"],
 [2,"In which country do these animals live in the wild?","China","Japan","India","Australia",1,"🐼"],
+[2,"What is the capital city of Egypt?","Cairo","Alexandria","Luxor","Giza"],
+[2,"Which country has a flag with a big red circle on a white background?","Japan","China","South Korea","Bangladesh"],
+[2,"Which country is home to the city of Sydney and its famous Opera House?","Australia","New Zealand","South Africa","Canada"],
+[2,"Which river flows through Egypt?","The Nile","The Amazon","The Thames","The Ganges"],
+[2,"Which country would you visit to see the Taj Mahal?","India","Egypt","China","Turkey"],
+[2,"Which country is famous for maple syrup and Mounties?","Canada","The USA","Scotland","Norway"],
+[2,"Which continent is Kenya in?","Africa","Asia","South America","Europe"],
+[2,"Which continent is Brazil in?","South America","Africa","North America","Asia"],
+[2,"Which continent is India in?","Asia","Africa","Europe","Oceania"],
+[2,"Which island country lies to the west of Great Britain?","Ireland","Iceland","Norway","Denmark"],
+[2,"Which English city is famous for The Beatles and its two big football clubs?","Liverpool","Manchester","Leeds","Birmingham"],
+[2,"Which Scottish city is known as the Granite City?","Aberdeen","Glasgow","Dundee","Inverness"],
+[2,"Which country is famous for kilts and haggis?","Scotland","Wales","Ireland","England"],
+[2,"Which animal is on the national flag of Wales?","A dragon","A lion","A unicorn","A horse"],
+[2,"Which is the largest city in Scotland?","Glasgow","Edinburgh","Aberdeen","Dundee"],
+[2,"In which country would you see gondolas on the canals of Venice?","Italy","France","Spain","Greece"],
+[2,"Which large country lies directly north of the USA?","Canada","Mexico","Russia","Greenland"],
+[2,"Which country lies directly south of the USA?","Mexico","Brazil","Canada","Cuba"],
 [3,"What is the capital city of Northern Ireland?","Belfast","Derry","Dublin","Armagh"],
 [3,"What is the capital city of the Republic of Ireland?","Dublin","Belfast","Cork","Galway"],
 [3,"What is the capital city of Spain?","Madrid","Barcelona","Seville","Valencia"],
@@ -360,6 +518,33 @@ geo: [
 [3,"In which Italian city is there a famous leaning tower?","Pisa","Rome","Venice","Florence"],
 [3,"What is the busiest airport in the UK?","Heathrow","Gatwick","Manchester","Stansted"],
 [3,"On which continent is Peru?","South America","Africa","Asia","North America"],
+[3,"What is the name of the line at 0 degrees longitude that runs through Greenwich?","The Prime Meridian","The Equator","The Tropic of Cancer","The Arctic Circle"],
+[3,"Which English city is famous for its Roman baths?","Bath","York","Chester","Bristol"],
+[3,"What do we call a long, narrow piece of land sticking out into the sea?","A peninsula","A bay","A valley","A canyon"],
+[3,"What is the capital city of Greece?","Athens","Sparta","Thessaloniki","Corinth"],
+[3,"What is the capital city of Russia?","Moscow","St Petersburg","Kyiv","Minsk"],
+[3,"What is the capital city of China?","Beijing","Shanghai","Hong Kong","Seoul"],
+[3,"What is the capital city of the Netherlands?","Amsterdam","Rotterdam","The Hague","Brussels"],
+[3,"What is the capital city of Belgium?","Brussels","Amsterdam","Antwerp","Luxembourg"],
+[3,"What is the capital city of Austria?","Vienna","Salzburg","Munich","Prague"],
+[3,"What is the capital city of Sweden?","Stockholm","Oslo","Copenhagen","Helsinki"],
+[3,"What is the capital city of Denmark?","Copenhagen","Stockholm","Oslo","Amsterdam"],
+[3,"What is the capital city of India?","New Delhi","Mumbai","Kolkata","Bangalore"],
+[3,"What is the capital city of Argentina?","Buenos Aires","Santiago","Lima","Montevideo"],
+[3,"What is the capital city of Mexico?","Mexico City","Cancún","Guadalajara","Madrid"],
+[3,"Which mountain range runs through Switzerland, Austria and northern Italy?","The Alps","The Andes","The Pyrenees","The Himalayas"],
+[3,"Which mountain range is Mount Everest in?","The Himalayas","The Andes","The Alps","The Rockies"],
+[3,"Which mountain range runs down the west side of South America?","The Andes","The Rockies","The Alps","The Himalayas"],
+[3,"Which river flows through Cardiff?","The Taff","The Severn","The Wye","The Dee"],
+[3,"Which ocean lies between Africa and Australia?","The Indian Ocean","The Pacific Ocean","The Atlantic Ocean","The Arctic Ocean"],
+[3,"Which US city is known as the Big Apple?","New York","Chicago","Los Angeles","Boston"],
+[3,"Which huge rock in the middle of Australia is also called Uluru?","Ayers Rock","Table Mountain","The Rock of Gibraltar","Pride Rock"],
+[3,"Which city is home to the Colosseum?","Rome","Athens","Naples","Florence"],
+[3,"Which famous canyon is in Arizona, USA?","The Grand Canyon","Death Valley","Yosemite","Monument Valley"],
+[3,"In which country is the city of Barcelona?","Spain","Portugal","Italy","France"],
+[3,"Which is the largest island in the world?","Greenland","Australia","Madagascar","Great Britain"],
+[3,"Which Scottish island group includes Lewis, Harris and Skye?","The Hebrides","Orkney","Shetland","The Scillies"],
+[3,"Which body of water separates Great Britain from France?","The English Channel","The Irish Sea","The North Sea","The Bay of Biscay"],
 [4,"What is the capital city of Australia?","Canberra","Sydney","Melbourne","Perth"],
 [4,"What is the capital city of Canada?","Ottawa","Toronto","Vancouver","Montreal"],
 [4,"What is the capital city of Portugal?","Lisbon","Porto","Madrid","Faro"],
@@ -376,6 +561,26 @@ geo: [
 [4,"Which volcano buried the Roman town of Pompeii?","Mount Vesuvius","Mount Etna","Stromboli","Mount Fuji"],
 [4,"Which river flows through Paris?","The Seine","The Loire","The Rhine","The Danube"],
 [4,"What is the smallest country in the world?","Vatican City","Monaco","San Marino","Malta"],
+[4,"What is the capital city of Poland?","Warsaw","Kraków","Prague","Budapest"],
+[4,"What is the capital city of Hungary?","Budapest","Bucharest","Vienna","Belgrade"],
+[4,"What is the capital city of Finland?","Helsinki","Oslo","Tallinn","Stockholm"],
+[4,"What is the capital city of Iceland?","Reykjavík","Oslo","Nuuk","Tórshavn"],
+[4,"What is the capital city of the Czech Republic?","Prague","Brno","Bratislava","Vienna"],
+[4,"What is the capital city of South Korea?","Seoul","Busan","Pyongyang","Tokyo"],
+[4,"What is the capital city of Thailand?","Bangkok","Phuket","Hanoi","Manila"],
+[4,"What is the capital city of Kenya?","Nairobi","Mombasa","Addis Ababa","Kampala"],
+[4,"What is the capital city of Peru?","Lima","Quito","Bogotá","Santiago"],
+[4,"What is the currency of the USA?","The dollar","The euro","The pound","The peso"],
+[4,"What is the currency of Switzerland?","The Swiss franc","The euro","The krona","The pound"],
+[4,"What is the currency of India?","The rupee","The yen","The yuan","The dinar"],
+[4,"Which is the longest river in South America?","The Amazon","The Orinoco","The Paraná","The Rio Grande"],
+[4,"Which waterfalls lie on the border between the USA and Canada?","Niagara Falls","Victoria Falls","Angel Falls","Iguazu Falls"],
+[4,"Which waterfall on the Zambezi River is also called 'The Smoke That Thunders'?","Victoria Falls","Niagara Falls","Angel Falls","Iguazu Falls"],
+[4,"Which sea is so salty that people float easily in it?","The Dead Sea","The Red Sea","The Black Sea","The Caspian Sea"],
+[4,"Which mountain is the highest in Africa?","Kilimanjaro","Mount Kenya","Mont Blanc","Table Mountain"],
+[4,"Which Welsh island is joined to the mainland by the Menai bridges?","Anglesey","The Isle of Man","Skye","The Isle of Wight"],
+[4,"Which Scottish city stands at the mouth of the River Tay?","Dundee","Aberdeen","Perth","Inverness"],
+[4,"Which island lies off the south coast of England near Portsmouth?","The Isle of Wight","The Isle of Man","Anglesey","Jersey"],
 [5,"What is the capital city of New Zealand?","Wellington","Auckland","Christchurch","Queenstown"],
 [5,"What is the capital city of Turkey?","Ankara","Istanbul","Izmir","Antalya"],
 [5,"What is the capital city of Brazil?","Brasília","Rio de Janeiro","São Paulo","Salvador"],
@@ -387,7 +592,22 @@ geo: [
 [5,"Which English city is nicknamed the Steel City?","Sheffield","Birmingham","Leeds","Coventry"],
 [5,"Which mountain range is often said to separate Europe from Asia?","The Ural Mountains","The Alps","The Pyrenees","The Himalayas"],
 [5,"Which river flows through Budapest and Vienna?","The Danube","The Rhine","The Volga","The Elbe"],
-[5,"What is the most northerly point of mainland Britain?","Dunnet Head","John o' Groats","Cape Wrath","Land's End"]
+[5,"What is the most northerly point of mainland Britain?","Dunnet Head","John o' Groats","Cape Wrath","Land's End"],
+[5,"What is the capital city of Vietnam?","Hanoi","Ho Chi Minh City","Bangkok","Phnom Penh"],
+[5,"What is the capital city of Nigeria?","Abuja","Lagos","Accra","Kano"],
+[5,"What is the capital city of Pakistan?","Islamabad","Karachi","Lahore","Kabul"],
+[5,"What is the capital city of Chile?","Santiago","Lima","Buenos Aires","Valparaíso"],
+[5,"What is the capital city of Colombia?","Bogotá","Medellín","Caracas","Quito"],
+[5,"What is the capital city of Croatia?","Zagreb","Split","Belgrade","Ljubljana"],
+[5,"Which is the highest mountain in North America?","Denali","Mount Whitney","Mount Logan","Mount Rainier"],
+[5,"What is the highest mountain in South America?","Aconcagua","Chimborazo","Cotopaxi","Huascarán"],
+[5,"What is the deepest point in the world's oceans called?","The Challenger Deep","The Mariana Abyss","The Puerto Rico Trench","The Java Deep"],
+[5,"Which country has the most time zones, including its overseas territories?","France","Russia","The USA","China"],
+[5,"Which strait separates Spain from Morocco?","The Strait of Gibraltar","The Bosphorus","The Strait of Dover","The Strait of Hormuz"],
+[5,"Which is the largest country in Africa by area?","Algeria","Nigeria","Egypt","South Africa"],
+[5,"Which is the only country that is also a continent?","Australia","Greenland","Antarctica","Madagascar"],
+[5,"What is the name of the Welsh mountain range that includes Pen y Fan?","The Brecon Beacons","Snowdonia","The Cambrian Mountains","The Black Mountains"],
+[5,"Which English county is known as the Garden of England?","Kent","Surrey","Devon","Norfolk"]
 ],
 sci: [
 [1,"How many legs does a spider have?","8","6","10","4"],
@@ -401,6 +621,26 @@ sci: [
 [1,"What do pandas mostly eat?","Bamboo","Fish","Grass","Berries"],
 [1,"Which sense do you use your nose for?","Smell","Taste","Hearing","Touch"],
 [1,"What do plants need from the Sun to grow?","Light","Wind","Snow","Sand"],
+[1,"How many legs does a bird have?","2","4","6","0"],
+[1,"What do cows give us to drink?","Milk","Orange juice","Water","Lemonade"],
+[1,"Which animal has black and white stripes and looks like a horse?","A zebra","A tiger","A panda","A skunk"],
+[1,"What do we call the hard covering that a tortoise carries on its back?","A shell","A skin","A coat","A nest"],
+[1,"What comes out of the sky when it rains?","Water","Sand","Snow","Leaves"],
+[1,"What do birds use to fly?","Wings","Fins","Legs","Tails"],
+[1,"Which part of your body do you see with?","Your eyes","Your ears","Your nose","Your mouth"],
+[1,"Which part of your body do you hear with?","Your ears","Your eyes","Your nose","Your hands"],
+[1,"What does a hen lay?","Eggs","Milk","Wool","Honey"],
+[1,"What gives us wool to make jumpers?","Sheep","Cows","Pigs","Chickens"],
+[1,"What do fish use to breathe under water?","Gills","Lungs","Fins","Scales"],
+[1,"What is frozen water called?","Ice","Steam","Rain","Fog"],
+[1,"Which shines in the sky at night and changes shape over the month?","The Moon","The Sun","A rainbow","A cloud"],
+[1,"Which animal is known for being very slow and carrying its home on its back?","A snail","A rabbit","A horse","A cheetah",1],
+[1,"How many eyes do most people have?","2","1","3","4"],
+[1,"What do we call the coloured arc in the sky after rain when the Sun comes out?","A rainbow","A cloud","A comet","Lightning"],
+[1,"Which animal is famous for changing colour to match its surroundings?","A chameleon","A rabbit","A dog","A cow"],
+[1,"What do we call an animal that eats only meat?","A carnivore","A herbivore","A vegetarian","A plant"],
+[1,"What do squirrels love to collect and bury?","Nuts","Stones","Shells","Bones"],
+[1,"Which animal hops and has long ears?","A rabbit","A horse","A fish","A snake"],
 [2,"What is the largest animal in the world?","The blue whale","The elephant","The great white shark","The giraffe"],
 [2,"How many legs does an insect have?","6","8","4","10"],
 [2,"What gas do we need to breathe in to stay alive?","Oxygen","Carbon dioxide","Helium","Hydrogen"],
@@ -415,6 +655,27 @@ sci: [
 [2,"What do we call it when animals sleep through the winter?","Hibernation","Migration","Evaporation","Camouflage"],
 [2,"What kind of animal is this?","A mammal","A bird","A reptile","An insect",1,"🦇"],
 [2,"What kind of animal is this?","A fish","A mammal","A reptile","An amphibian",1,"🦈"],
+[2,"What do we call a scientist who studies the stars and planets?","An astronomer","A biologist","A geologist","A chemist"],
+[2,"How many arms does an octopus have?","8","6","10","4"],
+[2,"What do we call the bright flash in the sky during a storm?","Lightning","Thunder","A rainbow","Hail"],
+[2,"What do we call the loud noise that follows lightning?","Thunder","An echo","Wind","A boom box"],
+[2,"Which part of a plant makes seeds and often smells nice?","The flower","The root","The stem","The bark"],
+[2,"What do we call an animal that eats both plants and meat?","An omnivore","A herbivore","A carnivore","An insectivore"],
+[2,"Which bird is famous for not being able to fly and living in Antarctica?","The penguin","The puffin","The eagle","The parrot"],
+[2,"What do we call the young of a butterfly?","A caterpillar","A tadpole","A maggot","A grub"],
+[2,"Which planet is closest to Earth in size?","Venus","Mars","Jupiter","Neptune"],
+[2,"Which organ do you use to breathe?","Your lungs","Your heart","Your stomach","Your liver"],
+[2,"Which organ in your head controls your whole body?","The brain","The heart","The lungs","The stomach"],
+[2,"Where in your body does food go after you swallow it?","Your stomach","Your lungs","Your heart","Your brain"],
+[2,"What do magnets stick to?","Iron and steel","Wood","Plastic","Glass"],
+[2,"What do we call the Earth's natural satellite?","The Moon","The Sun","Mars","A comet"],
+[2,"What is the name for a group of stars that makes a picture in the sky, like Orion?","A constellation","A galaxy","A comet","A planet"],
+[2,"Which animal is the largest land animal?","The African elephant","The giraffe","The hippo","The rhino"],
+[2,"What do we call the coloured part of your eye?","The iris","The pupil","The lens","The lid"],
+[2,"How many teeth does a child usually have in their first set of baby teeth?","20","32","10","26"],
+[2,"Which animal is known for building dams in rivers?","The beaver","The otter","The badger","The hedgehog"],
+[2,"What is the name of the gas that makes fizzy drinks fizzy?","Carbon dioxide","Oxygen","Helium","Nitrogen"],
+[2,"Which gas is put in party balloons to make them float?","Helium","Oxygen","Carbon dioxide","Steam"],
 [3,"What is the closest star to Earth?","The Sun","The Moon","The North Star","Sirius"],
 [3,"What gas do plants take in from the air?","Carbon dioxide","Oxygen","Helium","Hydrogen"],
 [3,"At what temperature does water boil, in degrees Celsius?","100 degrees","50 degrees","90 degrees","212 degrees"],
@@ -431,6 +692,29 @@ sci: [
 [3,"What do we call animals that are awake at night and sleep in the day?","Nocturnal","Diurnal","Hibernating","Migratory"],
 [3,"About how long does it take the Earth to spin round once?","24 hours","12 hours","A week","A year"],
 [3,"A tortoise is which type of animal?","A reptile","An amphibian","A mammal","An insect",1,"🐢"],
+[3,"What is the name for the change of water into a gas when it is heated?","Evaporation","Condensation","Freezing","Melting"],
+[3,"What is it called when water vapour cools and turns back into a liquid?","Condensation","Evaporation","Freezing","Boiling"],
+[3,"What are the three states of matter?","Solid, liquid and gas","Hot, warm and cold","Rock, paper and water","Ice, snow and rain"],
+[3,"What is the name for animals with no backbone?","Invertebrates","Vertebrates","Mammals","Reptiles"],
+[3,"Which planet is famous for spinning on its side?","Uranus","Neptune","Saturn","Venus"],
+[3,"Which planet is furthest from the Sun?","Neptune","Uranus","Saturn","Pluto"],
+[3,"Which planet is the hottest in our solar system?","Venus","Mercury","Mars","Jupiter"],
+[3,"What do we call the bones that protect your brain?","The skull","The ribs","The spine","The pelvis"],
+[3,"What do we call the bones that protect your heart and lungs?","The ribs","The skull","The spine","The hips"],
+[3,"What does a seismologist study?","Earthquakes","Volcanoes","The weather","Stars"],
+[3,"What do we call molten rock when it comes out of a volcano?","Lava","Magma","Ash","Granite"],
+[3,"Which type of rock forms from cooled lava or magma?","Igneous","Sedimentary","Metamorphic","Chalk"],
+[3,"What is the name for the place where an animal or plant naturally lives?","Its habitat","Its diet","Its skeleton","Its species"],
+[3,"What is the name of the force that slows things down when they rub together?","Friction","Gravity","Magnetism","Pressure"],
+[3,"What do we use to measure electrical current?","An ammeter","A thermometer","A barometer","A ruler"],
+[3,"Which famous scientist came up with the theory of relativity?","Albert Einstein","Isaac Newton","Charles Darwin","Stephen Hawking"],
+[3,"Which American inventor is famous for the light bulb and the phonograph?","Thomas Edison","Alexander Graham Bell","Isaac Newton","Albert Einstein"],
+[3,"Who is credited with inventing the telephone?","Alexander Graham Bell","Thomas Edison","John Logie Baird","Guglielmo Marconi"],
+[3,"Which Scottish inventor showed the first working television?","John Logie Baird","Alexander Graham Bell","James Watt","Alexander Fleming"],
+[3,"Who discovered penicillin?","Alexander Fleming","Louis Pasteur","Marie Curie","Edward Jenner"],
+[3,"What do we call the animal group that includes snakes, lizards and crocodiles?","Reptiles","Amphibians","Mammals","Fish"],
+[3,"What do bats use to find their way in the dark?","Echolocation","Night vision","Smell","Magnetism"],
+[3,"Which colour of light bends the most in a rainbow and sits on the inside?","Violet","Red","Yellow","Green"],
 [4,"How many bones are there in an adult human body?","206","106","186","306"],
 [4,"What is the biggest organ of the human body?","The skin","The liver","The heart","The brain"],
 [4,"What is the chemical symbol for gold?","Au","Ag","Go","Gd"],
@@ -443,6 +727,28 @@ sci: [
 [4,"What mainly causes the tides in the sea?","The Moon's gravity","The wind","Earthquakes","Whales swimming"],
 [4,"How many teeth does an adult usually have, including wisdom teeth?","32","28","24","36"],
 [4,"Which blood cells help your body fight infection?","White blood cells","Red blood cells","Platelets","Plasma"],
+[4,"What is the chemical symbol for oxygen?","O","Ox","Og","Om"],
+[4,"What is the chemical symbol for carbon?","C","Ca","Co","Cb"],
+[4,"What is the chemical symbol for silver?","Ag","Si","Sv","Au"],
+[4,"What is the chemical symbol for potassium?","K","P","Po","Pt"],
+[4,"Which part of a cell controls what it does?","The nucleus","The cell wall","The membrane","The cytoplasm"],
+[4,"What does DNA stand for?","Deoxyribonucleic acid","Dinitrogen acid","Dynamic nucleic acid","Deoxyribose nitrate"],
+[4,"Which blood vessels carry blood away from the heart?","Arteries","Veins","Capillaries","Nerves"],
+[4,"Which blood vessels carry blood back to the heart?","Veins","Arteries","Nerves","Tendons"],
+[4,"What is the name for the green chemical in plants that captures sunlight?","Chlorophyll","Glucose","Starch","Keratin"],
+[4,"What is the smallest bone in the human body called?","The stapes","The femur","The tibia","The radius"],
+[4,"Which organ cleans your blood and makes urine?","The kidneys","The liver","The lungs","The heart"],
+[4,"What is the boiling point of water in Fahrenheit?","212 degrees","100 degrees","180 degrees","232 degrees"],
+[4,"What is the unit of electrical resistance?","The ohm","The volt","The amp","The watt"],
+[4,"What is the unit of force named after a famous scientist?","The newton","The joule","The kelvin","The pascal"],
+[4,"Which dinosaur's name means 'tyrant lizard king'?","Tyrannosaurus rex","Triceratops","Stegosaurus","Velociraptor"],
+[4,"Which dinosaur had three horns on its face?","Triceratops","Stegosaurus","Diplodocus","Brachiosaurus"],
+[4,"Which planet has the most moons that we know of?","Saturn","Jupiter","Neptune","Uranus"],
+[4,"Who was the first person to travel into space?","Yuri Gagarin","Neil Armstrong","Buzz Aldrin","John Glenn"],
+[4,"Which British astronaut was the first Briton in space, in 1991?","Helen Sharman","Tim Peake","Michael Foale","Richard Branson"],
+[4,"What kind of animal is a Komodo dragon?","A lizard","A snake","A crocodile","A dinosaur"],
+[4,"Which is the largest type of shark?","The whale shark","The great white shark","The hammerhead shark","The tiger shark"],
+[4,"What is the name for a scientist who studies fossils?","A palaeontologist","An archaeologist","A zoologist","A geologist"],
 [5,"What colour does blue litmus paper turn in acid?","Red","Green","Yellow","Purple"],
 [5,"Roughly how fast does light travel?","300,000 km per second","30,000 km per second","3,000 km per second","3 million km per second"],
 [5,"What is the most common gas in the Earth's air?","Nitrogen","Oxygen","Carbon dioxide","Argon"],
@@ -453,7 +759,24 @@ sci: [
 [5,"What do we call animals that have a backbone?","Vertebrates","Invertebrates","Arthropods","Molluscs"],
 [5,"Which element has the atomic number 1?","Hydrogen","Helium","Oxygen","Carbon"],
 [5,"What is the longest bone in the human body?","The femur (thigh bone)","The spine","The humerus","The tibia"],
-[5,"Which scientist won Nobel Prizes in both physics and chemistry?","Marie Curie","Albert Einstein","Rosalind Franklin","Niels Bohr"]
+[5,"Which scientist won Nobel Prizes in both physics and chemistry?","Marie Curie","Albert Einstein","Rosalind Franklin","Niels Bohr"],
+[5,"What is the chemical symbol for lead?","Pb","Le","Ld","Pl"],
+[5,"What is the chemical symbol for tin?","Sn","Ti","Tn","Si"],
+[5,"Which element has the atomic number 6?","Carbon","Oxygen","Nitrogen","Helium"],
+[5,"Which gas makes up about 21% of the air?","Oxygen","Nitrogen","Carbon dioxide","Argon"],
+[5,"What is the pH of pure water?","7","0","14","1"],
+[5,"Which part of the brain controls balance and coordination?","The cerebellum","The cerebrum","The brain stem","The hippocampus"],
+[5,"What is the speed of sound in air, roughly?","343 metres per second","3,000 metres per second","34 metres per second","300,000 km per second"],
+[5,"Which planet has a day longer than its year?","Venus","Mercury","Mars","Jupiter"],
+[5,"What is absolute zero in degrees Celsius, roughly?","-273 degrees","-100 degrees","-459 degrees","0 degrees"],
+[5,"Which scientist proposed three laws of motion?","Isaac Newton","Galileo Galilei","Albert Einstein","Johannes Kepler"],
+[5,"Which English doctor developed the first vaccine, against smallpox?","Edward Jenner","Joseph Lister","Alexander Fleming","William Harvey"],
+[5,"Who first described how blood circulates around the body?","William Harvey","Edward Jenner","Hippocrates","Joseph Lister"],
+[5,"What is the name for animals that are cold-blooded and rely on outside heat?","Ectotherms","Endotherms","Omnivores","Mammals"],
+[5,"What type of particle has a negative charge?","An electron","A proton","A neutron","A photon"],
+[5,"Which particle in an atom has no charge?","The neutron","The proton","The electron","The ion"],
+[5,"How long does light from the Sun take to reach Earth, roughly?","8 minutes","8 seconds","8 hours","8 days"],
+[5,"Which famous comet comes back roughly every 76 years?","Halley's Comet","Hale-Bopp","Comet Shoemaker","Encke's Comet"]
 ],
 mus: [
 [1,"Which instrument has black and white keys?","The piano","The guitar","The drum","The violin"],
@@ -474,6 +797,23 @@ mus: [
 [1,"Which instrument is this?","A drum","A tambourine","A bell","A piano",1,"🥁"],
 [1,"Which instrument is this?","A guitar","A violin","A banjo","A harp",1,"🎸"],
 [1,"Which instrument is this?","A piano","A xylophone","A harp","An accordion",1,"🎹"],
+[1,"Which nursery rhyme is about a star that you wonder about?","Twinkle Twinkle Little Star","Hey Diddle Diddle","Little Bo Peep","Mary Had a Little Lamb"],
+[1,"In the song, what did Old MacDonald have?","A farm","A zoo","A shop","A boat"],
+[1,"In the song, what goes round and round on the bus?","The wheels","The doors","The wipers","The people"],
+[1,"Which nursery rhyme has a cow jumping over the Moon?","Hey Diddle Diddle","Humpty Dumpty","Jack and Jill","Baa Baa Black Sheep"],
+[1,"Which nursery rhyme has a girl who lost her sheep?","Little Bo Peep","Little Miss Muffet","Mary Mary Quite Contrary","Polly Put the Kettle On"],
+[1,"Which song do people sing to you on your birthday?","Happy Birthday","Jingle Bells","Twinkle Twinkle Little Star","Rock-a-bye Baby"],
+[1,"In the song, how many green bottles are hanging on the wall at the start?","10","5","3","100"],
+[1,"Which Christmas song is about bells and a one-horse open sleigh?","Jingle Bells","Silent Night","Away in a Manger","Deck the Halls"],
+[1,"In the nursery rhyme, what did Jack and Jill go up the hill to fetch?","A pail of water","A loaf of bread","A bag of sweets","A lost kitten"],
+[1,"Which instrument has strings and you pluck or strum it, and rock stars play it?","The guitar","The trumpet","The drum","The flute"],
+[1,"What do you call a person who sings?","A singer","A painter","A dancer","A drummer"],
+[1,"Which part of your body do you clap to keep a beat?","Your hands","Your knees","Your feet","Your ears"],
+[1,"In the song, if you're happy and you know it, what should you do first?","Clap your hands","Stamp your feet","Shout hooray","Nod your head"],
+[1,"Which Christmas song wishes everyone a Merry Christmas and a Happy New Year?","We Wish You a Merry Christmas","Jingle Bells","Silent Night","Away in a Manger"],
+[1,"Which nursery rhyme is about a mouse, a clock and the time one o'clock?","Hickory Dickory Dock","Three Blind Mice","Humpty Dumpty","Pat-a-cake"],
+[1,"In the nursery rhyme, how many blind mice are there?","3","2","4","5"],
+[1,"Which instrument is long and thin, and you hold it out to the side to blow across it?","The flute","The drum","The piano","The guitar"],
 [2,"What do we call the person who stands at the front and leads an orchestra?","The conductor","The captain","The driver","The referee"],
 [2,"Which instrument is this?","A saxophone","A trumpet","A clarinet","A flute",1,"🎷"],
 [2,"Which instrument is this?","An accordion","The bagpipes","A piano","A harmonica",1,"🪗"],
@@ -495,6 +835,26 @@ mus: [
 [2,"How many musicians are there in a quartet?","4","3","5","8"],
 [2,"Which instrument is often linked with Scotland?","The bagpipes","The banjo","The accordion","The sitar"],
 [2,"Which instrument is held under the chin and played with a bow?","The violin","The cello","The guitar","The harp"],
+[2,"What do we call a song sung by one person on their own?","A solo","A duet","A chorus","A trio"],
+[2,"How many people play or sing in a trio?","3","2","4","5"],
+[2,"Which family of instruments includes the trumpet and trombone?","Brass","Strings","Woodwind","Percussion"],
+[2,"Which family of instruments do drums belong to?","Percussion","Brass","Strings","Woodwind"],
+[2,"Which family of instruments includes the violin and cello?","Strings","Brass","Woodwind","Percussion"],
+[2,"Which family of instruments includes the clarinet and the flute?","Woodwind","Brass","Strings","Percussion"],
+[2,"Which Christmas carol begins 'Silent night, holy night'?","Silent Night","O Holy Night","Away in a Manger","Once in Royal David's City"],
+[2,"Which Christmas song is about a snowman who comes to life?","Frosty the Snowman","Jingle Bells","Let It Snow","Rudolph the Red-Nosed Reindeer"],
+[2,"In The Twelve Days of Christmas, what is given on the first day?","A partridge in a pear tree","Two turtle doves","Five gold rings","Three French hens"],
+[2,"Which singer had a hit with Rocket Man and wears famous sparkly glasses?","Elton John","Rod Stewart","Freddie Mercury","David Bowie"],
+[2,"Who was the lead singer of Queen?","Freddie Mercury","Brian May","Roger Taylor","Mick Jagger"],
+[2,"Which singer had a Christmas hit with All I Want for Christmas Is You?","Mariah Carey","Whitney Houston","Céline Dion","Kylie Minogue"],
+[2,"Which band sang Do They Know It's Christmas? to raise money in 1984?","Band Aid","Live Aid","Comic Relief","Children in Need"],
+[2,"Which group sang Mamma Mia and Dancing Queen?","ABBA","The Beatles","The Spice Girls","Queen"],
+[2,"Which film musical about a circus starred Hugh Jackman and Zac Efron?","The Greatest Showman","Les Misérables","Mamma Mia!","La La Land"],
+[2,"Which band sang Yellow Submarine?","The Beatles","The Rolling Stones","Queen","Oasis"],
+[2,"Which famous Australian singer had a hit with Can't Get You Out of My Head?","Kylie Minogue","Dannii Minogue","Sia","Delta Goodrem"],
+[2,"Which boy band sang What Makes You Beautiful?","One Direction","Take That","JLS","Westlife"],
+[2,"Which singer is known for the song Uptown Funk with Mark Ronson?","Bruno Mars","Pharrell Williams","Justin Timberlake","Ed Sheeran"],
+[2,"How many notes are there in a musical scale from do to the next do, counting both?","8","7","5","12"],
 [3,"Which is the biggest instrument in the string family?","The double bass","The cello","The violin","The viola"],
 [3,"Which band had a big hit with Bohemian Rhapsody?","Queen","The Beatles","ABBA","Oasis"],
 [3,"Which Swedish group won Eurovision in 1974 with Waterloo?","ABBA","Roxette","Europe","Ace of Base"],
@@ -507,6 +867,26 @@ mus: [
 [3,"Which singer released the song Bad Guy?","Billie Eilish","Olivia Rodrigo","Lorde","Dua Lipa"],
 [3,"Which singer had hits with Firework and Roar?","Katy Perry","Taylor Swift","Jessie J","Rihanna"],
 [3,"Which musical film features the song Do-Re-Mi?","The Sound of Music","Mary Poppins","Oliver!","Annie"],
+[3,"Which singer had a hit with Rolling in the Deep?","Adele","Amy Winehouse","Duffy","Leona Lewis"],
+[3,"Which band sang Don't Stop Me Now and We Will Rock You?","Queen","AC/DC","The Who","Led Zeppelin"],
+[3,"Which singer's albums are named after numbers like +, x and ÷?","Ed Sheeran","Adele","Sam Smith","Lewis Capaldi"],
+[3,"Which singer's albums are named after her age, like 19, 21 and 25?","Adele","Taylor Swift","Lady Gaga","Rihanna"],
+[3,"Which Scottish singer had a hit with Someone You Loved?","Lewis Capaldi","Gerry Cinnamon","Paolo Nutini","Calvin Harris"],
+[3,"Which singer was known as the Queen of Pop?","Madonna","Beyoncé","Whitney Houston","Cher"],
+[3,"Which band had a hit with Mr. Brightside?","The Killers","Coldplay","Kings of Leon","Arctic Monkeys"],
+[3,"Which Coldplay song shares its name with a colour?","Yellow","Fix You","Paradise","Clocks"],
+[3,"Which musical is about a girl called Elphaba?","Wicked","Matilda","Cats","Annie"],
+[3,"Which musical is based on the songs of ABBA?","Mamma Mia!","Grease","Hairspray","We Will Rock You"],
+[3,"Which musical film set in a 1950s American high school stars John Travolta and Olivia Newton-John?","Grease","Hairspray","Footloose","West Side Story"],
+[3,"Which Andrew Lloyd Webber musical is about a boy with an amazing coloured coat?","Joseph and the Amazing Technicolor Dreamcoat","Cats","Starlight Express","Evita"],
+[3,"Which musical is about a group of cats who sing about their lives?","Cats","The Lion King","Wicked","Starlight Express"],
+[3,"How many keys does a standard piano have?","88","76","100","64"],
+[3,"Which instrument usually has 4 strings and plays the lowest notes in a rock band?","The bass guitar","The lead guitar","The keyboard","The ukulele"],
+[3,"What do you call the speed of a piece of music?","The tempo","The pitch","The rhythm","The key"],
+[3,"How high or low a note sounds is called its what?","Pitch","Tempo","Volume","Rhythm"],
+[3,"Which famous composer wrote The Magic Flute and started writing music as a young child?","Wolfgang Amadeus Mozart","Johann Sebastian Bach","Ludwig van Beethoven","Frédéric Chopin"],
+[3,"Which reggae singer from Jamaica sang Three Little Birds and One Love?","Bob Marley","Jimmy Cliff","Peter Tosh","Shaggy"],
+[3,"Which famous festival takes place on Worthy Farm in Somerset?","Glastonbury","Reading","Download","Isle of Wight Festival"],
 [4,"Which instrument has 47 strings and pedals?","The harp","The piano","The cello","The guitar"],
 [4,"Which UK city hosted Eurovision in 2023?","Liverpool","Glasgow","London","Birmingham"],
 [4,"What does 'forte' mean in music?","Loud","Quiet","Fast","Slow"],
@@ -524,6 +904,25 @@ mus: [
 [4,"Which Andrew Lloyd Webber musical is set in a Paris opera house?","The Phantom of the Opera","Evita","Cats","Starlight Express"],
 [4,"In The Greatest Showman, which real person does Hugh Jackman play?","P.T. Barnum","Harry Houdini","Walt Disney","Buffalo Bill"],
 [4,"How many beats are in each bar of music in 4/4 time?","4","2","3","8"],
+[4,"What does 'crescendo' mean in music?","Getting gradually louder","Getting gradually quieter","Getting faster","Getting slower"],
+[4,"What does 'allegro' mean in music?","Fast and lively","Slow","Quiet","Very loud"],
+[4,"What does 'adagio' mean in music?","Slowly","Quickly","Loudly","Quietly"],
+[4,"In music, how many semiquavers make a crotchet?","4","2","8","3"],
+[4,"Which note lasts for four beats in 4/4 time?","A semibreve","A minim","A crotchet","A quaver"],
+[4,"Which composer wrote the Moonlight Sonata?","Ludwig van Beethoven","Wolfgang Amadeus Mozart","Frédéric Chopin","Franz Schubert"],
+[4,"Which Russian composer wrote the music for The Nutcracker?","Pyotr Ilyich Tchaikovsky","Sergei Rachmaninoff","Igor Stravinsky","Sergei Prokofiev"],
+[4,"Which Russian composer wrote Peter and the Wolf?","Sergei Prokofiev","Pyotr Ilyich Tchaikovsky","Igor Stravinsky","Modest Mussorgsky"],
+[4,"In Peter and the Wolf, which instrument plays the duck?","The oboe","The flute","The clarinet","The bassoon"],
+[4,"Which singer was the lead vocalist of The Police and later went solo?","Sting","Phil Collins","Mick Hucknall","Peter Gabriel"],
+[4,"Which band was Robbie Williams in before going solo?","Take That","Westlife","Boyzone","East 17"],
+[4,"Which band had a hit with Smells Like Teen Spirit?","Nirvana","Pearl Jam","Foo Fighters","Green Day"],
+[4,"Which band released the album The Dark Side of the Moon?","Pink Floyd","Led Zeppelin","The Who","Genesis"],
+[4,"Which Sheffield band released Whatever People Say I Am, That's What I'm Not?","Arctic Monkeys","Pulp","Kasabian","The Libertines"],
+[4,"Which Rolling Stones singer is famous for his lips and dancing?","Mick Jagger","Keith Richards","Rod Stewart","Roger Daltrey"],
+[4,"Which Beatle wrote and sang Imagine as a solo artist?","John Lennon","Paul McCartney","George Harrison","Ringo Starr"],
+[4,"Which Beatle was the band's drummer?","Ringo Starr","John Lennon","Paul McCartney","George Harrison"],
+[4,"Which singer had a hit with Rehab?","Amy Winehouse","Adele","Duffy","Lily Allen"],
+[4,"Which girl group had hits with Never Ever and Pure Shores?","All Saints","Spice Girls","Eternal","Sugababes"],
 [5,"As a music instruction, what does 'piano' mean?","Play quietly","Play loudly","Play quickly","Play slowly"],
 [5,"Who wrote the music for the Hallelujah Chorus in Messiah?","George Frideric Handel","Johann Sebastian Bach","Joseph Haydn","Edward Elgar"],
 [5,"Which English composer wrote the Pomp and Circumstance marches?","Edward Elgar","Gustav Holst","Benjamin Britten","Ralph Vaughan Williams"],
@@ -534,7 +933,20 @@ mus: [
 [5,"Which Welsh singer had a 1965 hit with It's Not Unusual?","Tom Jones","Shirley Bassey","Bonnie Tyler","Charlotte Church"],
 [5,"Which UK act won Eurovision in 1997?","Katrina and the Waves","Bucks Fizz","Brotherhood of Man","Sandie Shaw"],
 [5,"What is a group of eight musicians called?","An octet","A sextet","A nonet","A quintet"],
-[5,"What does 'a cappella' mean?","Singing without instruments","Singing very fast","Singing very loudly","Singing in a church"]
+[5,"What does 'a cappella' mean?","Singing without instruments","Singing very fast","Singing very loudly","Singing in a church"],
+[5,"Which Swedish singer won Eurovision in 2012 and again in 2023?","Loreen","Robyn","Zara Larsson","Agnetha Fältskog"],
+[5,"What is the term for a group of three notes played together, the basis of harmony?","A chord","A scale","An octave","A cadence"],
+[5,"How many notes, counting black and white keys, are in one octave on a piano before the pattern repeats?","12","8","7","10"],
+[5,"Which composer wrote the Brandenburg Concertos?","Johann Sebastian Bach","George Frideric Handel","Antonio Vivaldi","Joseph Haydn"],
+[5,"Which Italian composer wrote the opera Madama Butterfly?","Giacomo Puccini","Giuseppe Verdi","Gioachino Rossini","Vincenzo Bellini"],
+[5,"Which Italian composer wrote the operas Aida and La traviata?","Giuseppe Verdi","Giacomo Puccini","Gioachino Rossini","Antonio Vivaldi"],
+[5,"Which composer wrote The Ride of the Valkyries?","Richard Wagner","Richard Strauss","Gustav Mahler","Johannes Brahms"],
+[5,"Which Polish composer, famous for piano music, died in Paris in 1849?","Frédéric Chopin","Franz Liszt","Robert Schumann","Felix Mendelssohn"],
+[5,"Which singer was born David Robert Jones?","David Bowie","Tom Jones","Elton John","George Michael"],
+[5,"Which singer was born Robyn Rihanna Fenty?","Rihanna","Beyoncé","Nicki Minaj","Robyn"],
+[5,"What is the Italian word used in music for 'very'?","Molto","Poco","Più","Meno"],
+[5,"Which musical term means to play the strings of a violin by plucking them?","Pizzicato","Legato","Staccato","Vibrato"],
+[5,"Which musical term means short and detached notes?","Staccato","Legato","Tenuto","Rubato"]
 ],
 dis: [
 [1,"What kind of animal is Simba?","A lion","A tiger","A bear","A cheetah"],
@@ -558,6 +970,23 @@ dis: [
 [1,"Which Disney or Pixar film do these emoji show?","Aladdin","Hercules","Moana","Mulan",1,"🧞🪔"],
 [1,"Which Disney or Pixar film do these emoji show?","Cars","Toy Story","Up","WALL-E",1,"🚗⚡🏁"],
 [1,"Which Disney or Pixar film do these emoji show?","Winnie the Pooh","The Jungle Book","Brave","Bambi",1,"🐻🍯🎈"],
+[1,"What kind of animal is Donald Duck?","A duck","A mouse","A dog","A goose"],
+[1,"What kind of animal is Goofy?","A dog","A cow","A horse","A bear"],
+[1,"What colour is Mickey Mouse's shorts?","Red","Blue","Green","Yellow"],
+[1,"What kind of animal is Nemo?","A fish","A turtle","A crab","A shark"],
+[1,"In Toy Story, what is the name of the space ranger toy?","Buzz Lightyear","Woody","Rex","Zurg"],
+[1,"What kind of animal is Rex in Toy Story?","A dinosaur","A dog","A pig","A horse"],
+[1,"In Frozen, which sister has magic ice powers?","Elsa","Anna","Moana","Belle"],
+[1,"What kind of animal is Winnie the Pooh?","A bear","A pig","A rabbit","A tiger"],
+[1,"What is the name of Winnie the Pooh's little pink friend?","Piglet","Roo","Rabbit","Owl"],
+[1,"What colour is Cinderella's famous ball gown?","Blue","Red","Green","Black"],
+[1,"Which Disney princess has very long golden hair and lives in a tower?","Rapunzel","Ariel","Belle","Jasmine"],
+[1,"Which Disney princess is a mermaid?","Ariel","Moana","Elsa","Aurora"],
+[1,"In Cars, what is the name of the red racing car?","Lightning McQueen","Mater","Sally","Doc Hudson"],
+[1,"Which Disney film do these emoji show?","The Jungle Book","Tarzan","The Lion King","Robin Hood",1,"🐻🐍🐯👦"],
+[1,"Which Disney or Pixar film do these emoji show?","The Incredibles","Big Hero 6","Toy Story","Bolt",1,"🦸👨‍👩‍👧‍👦💥"],
+[1,"Which Disney film do these emoji show?","Peter Pan","Pinocchio","Hook","Tangled",1,"🧚🏴‍☠️🐊⏰"],
+[1,"Which Disney film do these emoji show?","Bambi","Dumbo","Robin Hood","The Fox and the Hound",1,"🦌🐇🌸"],
 [2,"What kind of fish is Nemo?","A clownfish","A goldfish","A blue tang","A shark"],
 [2,"What is Donald Duck's girlfriend called?","Daisy Duck","Minnie Mouse","Della Duck","Clarice"],
 [2,"What is the name of the boy who owns Woody and Buzz in Toy Story?","Andy","Sid","Max","Tom"],
@@ -598,6 +1027,28 @@ dis: [
 [2,"Which Disney or Pixar film do these emoji show?","Toy Story","Cars","Up","Monsters, Inc.",1,"🤠🚀🧸"],
 [2,"Which Disney or Pixar film do these emoji show?","Dumbo","The Jungle Book","Bambi","Zootropolis",1,"🐘👂🎪"],
 [2,"Which Disney or Pixar film do these emoji show?","The Little Mermaid","Moana","Finding Nemo","Luca",1,"🧜‍♀️🦀🔱"],
+[2,"In Toy Story, what is the name of the toy pig who is also a money box?","Hamm","Rex","Slinky","Bo Peep"],
+[2,"In Toy Story, what is the name of the bad boy next door who breaks toys?","Sid","Andy","Bonnie","Al"],
+[2,"In Frozen, what is the name of the man Anna falls for at first, who turns out to be bad?","Hans","Kristoff","Olaf","Sven"],
+[2,"In Beauty and the Beast, what does Belle love to do more than anything?","Read books","Sing","Dance","Paint"],
+[2,"In The Little Mermaid, what does Ariel give up to get legs?","Her voice","Her hair","Her tail","Her crown"],
+[2,"In The Lion King, what is the name of the lioness who is Simba's best friend?","Nala","Sarabi","Kiara","Zira"],
+[2,"In Finding Nemo, what is the name of Nemo's dad?","Marlin","Gill","Bruce","Crush"],
+[2,"In Finding Nemo, what kind of animal is Crush?","A sea turtle","A shark","A whale","A crab"],
+[2,"In Finding Nemo, what kind of animal is Bruce?","A shark","A whale","A turtle","An octopus"],
+[2,"In Up, what is the name of the boy scout who goes on the adventure with Carl?","Russell","Kevin","Dug","Charles"],
+[2,"In Up, what kind of creature is Kevin?","A bird","A dog","A dinosaur","A monkey"],
+[2,"In Inside Out, which emotion is yellow and happy?","Joy","Sadness","Anger","Fear"],
+[2,"In Inside Out, which emotion is red?","Anger","Joy","Disgust","Fear"],
+[2,"What is the name of the fairy who helps Cinderella go to the ball?","Her Fairy Godmother","Tinker Bell","Flora","The Blue Fairy"],
+[2,"In Aladdin, what kind of creature lives in the magic lamp?","A genie","A dragon","A fairy","A ghost"],
+[2,"In Zootropolis, what kind of animal is the slow DMV worker Flash?","A sloth","A tortoise","A snail","A koala"],
+[2,"In Encanto, what is Mirabel's sister Luisa's special gift?","Super strength","Super hearing","Controlling the weather","Healing with food"],
+[2,"Which Disney or Pixar film do these emoji show?","Finding Dory","Finding Nemo","The Little Mermaid","Luca",1,"🐟💙🔍🐙"],
+[2,"Which Disney film do these emoji show?","Hercules","Aladdin","Mulan","Brave",1,"💪⚡🏛️"],
+[2,"Which Disney film do these emoji show?","The Princess and the Frog","Tangled","The Little Mermaid","Frozen",1,"🐸👸🎺"],
+[2,"Which Disney or Pixar film do these emoji show?","Brave","Tangled","Mulan","Frozen",1,"🏹👸🐻"],
+[2,"Which Disney film do these emoji show?","101 Dalmatians","Lady and the Tramp","Bolt","Oliver & Company",1,"🐶🐶🐶🧥"],
 [3,"Which Disney princess has a pet tiger called Rajah?","Jasmine","Mulan","Pocahontas","Moana"],
 [3,"What is the name of the sea witch in The Little Mermaid?","Ursula","Maleficent","Cruella","Yzma"],
 [3,"In Beauty and the Beast, what kind of object is Lumière?","A candlestick","A clock","A teapot","A wardrobe"],
@@ -630,6 +1081,30 @@ dis: [
 [3,"Which Disney or Pixar film do these emoji show?","Lady and the Tramp","101 Dalmatians","Bolt","The Fox and the Hound",1,"🐶🍝"],
 [3,"Which Disney or Pixar film do these emoji show?","Lilo & Stitch","Moana","Luca","Toy Story",1,"👽🌺🏄"],
 [3,"Which Disney or Pixar film do these emoji show?","Pinocchio","Peter Pan","Dumbo","Bambi",1,"🪵👃🦗"],
+[3,"In Moana, what is the name of the island where Moana lives?","Motunui","Te Fiti","Hawaii","Lalotai"],
+[3,"In Toy Story, what is the name of the evil emperor who is Buzz's enemy?","Zurg","Lotso","Stinky Pete","Gabby Gabby"],
+[3,"In Toy Story 3, what is the name of the pink teddy bear who runs Sunnyside?","Lotso","Ken","Big Baby","Chuckles"],
+[3,"In Toy Story, what is the name of Woody's cowgirl friend?","Jessie","Bo Peep","Sally","Barbie"],
+[3,"In The Incredibles, what is Mr Incredible's real name?","Bob Parr","Lucius Best","Buddy Pine","Rick Dicker"],
+[3,"In The Incredibles, who designs the superheroes' costumes?","Edna Mode","Mirage","Violet","Helen Parr"],
+[3,"In The Incredibles, what is the name of the super-fast son?","Dash","Jack-Jack","Flash","Bolt"],
+[3,"In Hercules, what kind of creature is Pegasus?","A flying horse","A dragon","A griffin","A unicorn"],
+[3,"In Aladdin, what is the name of Jafar's parrot?","Iago","Abu","Rajah","Zazu"],
+[3,"In The Lion King, what kind of bird is Zazu?","A hornbill","A parrot","A toucan","A vulture"],
+[3,"In The Lion King, what kind of animals are Shenzi, Banzai and Ed?","Hyenas","Jackals","Wild dogs","Lions"],
+[3,"In Sleeping Beauty, what is the name of the evil fairy?","Maleficent","Ursula","Cruella","The Evil Queen"],
+[3,"In Snow White, what does the Evil Queen give Snow White?","A poisoned apple","A poisoned comb","A magic mirror","A spinning wheel"],
+[3,"What is the name of Belle's horse in Beauty and the Beast?","Philippe","Maximus","Samson","Khan"],
+[3,"In Tangled, what is the name of the palace horse who chases Flynn?","Maximus","Philippe","Khan","Achilles"],
+[3,"In Coco, what is the name of Miguel's dog?","Dante","Pepita","Bruno","Héctor"],
+[3,"In Coco, which famous festival is the film set around?","The Day of the Dead","Christmas","Carnival","Halloween"],
+[3,"In Ratatouille, which city is the restaurant in?","Paris","Rome","London","New York"],
+[3,"In Cars, what is the name of the town on Route 66 where Lightning gets stuck?","Radiator Springs","Carburetor County","Motor City","Piston Peak"],
+[3,"In Monsters, Inc., what is the name of the big blue furry monster?","Sulley","Mike","Randall","Waternoose"],
+[3,"In WALL-E, what kind of creature is WALL-E's little pet friend?","A cockroach","A beetle","An ant","A spider"],
+[3,"Which Disney film do these emoji show?","Alice in Wonderland","The Sword in the Stone","Mary Poppins","Peter Pan",1,"🐇⏰🎩🫖"],
+[3,"Which Disney film do these emoji show?","Robin Hood","The Fox and the Hound","Zootropolis","Brave",1,"🦊🏹💰"],
+[3,"Which Disney or Pixar film do these emoji show?","A Bug's Life","Antz","Ratatouille","Monsters University",1,"🐜🦗🎪"],
 [4,"In Moana, what is the name of Moana's pet pig?","Pua","Heihei","Pumbaa","Hamm"],
 [4,"In Encanto, what is the family's surname?","Madrigal","Rivera","Martinez","Alvarez"],
 [4,"What racing number does Lightning McQueen have?","95","43","86","1"],
@@ -645,6 +1120,17 @@ dis: [
 [4,"Which Disney or Pixar film do these emoji show?","Encanto","Coco","Moana","Tangled",1,"🕯️🏡🦋"],
 [4,"Which Disney or Pixar film do these emoji show?","Turning Red","Zootropolis","Luca","Brave",1,"🔴🐼"],
 [4,"Which Disney or Pixar film do these emoji show?","Mulan","Tangled","Moana","Brave",1,"🐉⚔️🏯"],
+[4,"In Frozen II, what is the name of the fire spirit lizard?","Bruni","Pascal","Gale","Nokk"],
+[4,"In Moana, what is the name of the giant coconut-collecting crab?","Tamatoa","Te Kā","Kakamora","Gramma Tala"],
+[4,"In Moana, what are the little coconut-armoured pirates called?","The Kakamora","The Tamatoa","The Motunui","The Te Fiti"],
+[4,"What is the name of the dog in Pixar's Up who leads the pack of dogs?","Alpha","Dug","Beta","Gamma"],
+[4,"In The Incredibles, what is the name of the villain who was once Mr Incredible's fan?","Syndrome","Bomb Voyage","The Underminer","Screenslaver"],
+[4,"In Inside Out, what is the name of Riley's imaginary friend?","Bing Bong","Fear","Jangles","Rainbow Unicorn"],
+[4,"In Big Hero 6, what is the name of the inflatable healthcare robot?","Baymax","WALL-E","Bolt","Rex"],
+[4,"In Wreck-It Ralph, which racing game does Vanellope live in?","Sugar Rush","Hero's Duty","Fix-It Felix Jr.","Slaughter Race"],
+[4,"In Encanto, what is Mirabel's grandmother called by the family?","Abuela","Abuelita","Nana","Tía"],
+[4,"Which Pixar film follows a jazz musician called Joe Gardner?","Soul","Coco","Onward","Luca"],
+[4,"In Elemental, what element is Ember made of?","Fire","Water","Air","Earth"],
 [5,"In Tangled, what is Flynn Rider's real name?","Eugene Fitzherbert","Edward Rider","Frederick Flynn","Eric Fitzwilliam"],
 [5,"In Mary Poppins, on which street do the Banks family live?","Cherry Tree Lane","Baker Street","Privet Drive","Downing Street"],
 [5,"In Wish (2023), what is the name of the heroine?","Asha","Mirabel","Raya","Meilin"],
@@ -652,13 +1138,24 @@ dis: [
 [5,"In The Lion King, what kind of animal is Rafiki?","A mandrill","A chimpanzee","A gorilla","A lemur"],
 [5,"In Frozen, what kind of creatures adopted Kristoff as a boy?","Trolls","Elves","Snow giants","Dwarfs"],
 [5,"In Toy Story 2, what is the name of Woody's horse?","Bullseye","Maximus","Khan","Buttercup"],
-[5,"In Up, what is the name of the friendly talking dog who joins Carl?","Dug","Kevin","Russell","Muntz"]
+[5,"In Up, what is the name of the friendly talking dog who joins Carl?","Dug","Kevin","Russell","Muntz"],
+[5,"What is the name of the whale who swallows Geppetto in Pinocchio?","Monstro","Moby","Destiny","Willy"],
+[5,"In Monsters, Inc., what is Mike Wazowski's girlfriend called?","Celia","Roz","Boo","Abby"],
+[5,"In Toy Story 2, what is the name of the greedy toy collector?","Al","Sid","Stinky Pete","Lotso"],
+[5,"What was the name of Walt Disney's first cartoon star, before Mickey Mouse?","Oswald the Lucky Rabbit","Felix the Cat","Bugs Bunny","Steamboat Willie"],
+[5,"In which 1928 cartoon did Mickey Mouse first appear with sound?","Steamboat Willie","Plane Crazy","The Skeleton Dance","Fantasia"]
 ],
 mat: [
+[1,"You have 3 sweets and your friend gives you 2 more. How many do you have now?","5","4","6","3"],
+[1,"What number comes after 9?","10","8","11","19"],
+[1,"How many sides does a square have?","4","3","5","6"],
 [2,"How many pence are there in £1?","100","10","50","1,000"],
 [2,"How many 2p coins make 10p?","5","2","4","10"],
 [2,"You pay for a 60p chocolate bar with a £1 coin. How much change do you get?","40p","30p","50p","60p"],
 [2,"What is half of 20?","10","5","15","2"],
+[2,"What is double 8?","16","12","18","14"],
+[2,"How many corners does a rectangle have?","4","2","3","6"],
+[2,"How many 5p coins make 20p?","4","5","2","10"],
 [3,"How many centimetres are in a metre?","100","10","1,000","60"],
 [3,"How many grams are in a kilogram?","1,000","100","10","500"],
 [3,"What comes next: 2, 4, 8, 16 ...?","32","24","20","30"],
@@ -666,6 +1163,8 @@ mat: [
 [3,"How many faces does a cube have?","6","4","8","12"],
 [3,"How many minutes are in two and a half hours?","150","130","120","250"],
 [3,"What is 0.25 as a fraction?","1/4","1/2","2/5","1/25"],
+[3,"How many minutes are there in a quarter of an hour?","15","25","10","30"],
+[3,"What is 10% of 50?","5","10","0.5","15"],
 [4,"How many degrees are in a right angle?","90","45","180","360"],
 [4,"What do the three angles inside a triangle add up to?","180 degrees","90 degrees","360 degrees","270 degrees"],
 [4,"Which number does the Roman numeral L stand for?","50","100","500","5"],
@@ -675,11 +1174,14 @@ mat: [
 [4,"A pizza is cut into 8 slices and you eat 2. What fraction is left?","3/4","1/4","2/3","5/8"],
 [4,"What is the next prime number after 13?","17","15","19","21"],
 [4,"A train leaves at 10:45 and the journey takes 1 hour and 25 minutes. When does it arrive?","12:10","12:20","11:10","12:00"],
+[4,"What is the square root of 81?","9","8","7","18"],
+[4,"How many sides does an octagon have?","8","6","10","7"],
 [5,"What is pi to two decimal places?","3.14","3.41","3.16","3.12"],
 [5,"How many sides does a dodecagon have?","12","10","20","11"],
 [5,"What year is written as MMXXVI in Roman numerals?","2026","2016","2024","1976"],
 [5,"What is 1/8 as a decimal?","0.125","0.8","0.18","0.25"],
-[5,"How many millilitres are in 3.5 litres?","3,500","350","35,000","3,050"]
+[5,"How many millilitres are in 3.5 litres?","3,500","350","35,000","3,050"],
+[5,"What is 15% of 200?","30","15","20","35"]
 ]
 };
 
@@ -954,7 +1456,7 @@ function toast(text){
 const AVATARS=[["🦊","fox"],["🐻","bear"],["🐼","panda"],["🦄","unicorn"],["🐸","frog"],["🐯","tiger"],["🐵","monkey"],["🐰","rabbit"],
   ["🐨","koala"],["🦁","lion"],["🐙","octopus"],["🐧","penguin"],["🐶","dog"],["🐱","cat"],["🦖","dinosaur"],["🐢","turtle"],["🦉","owl"],["🐝","bee"]];
 const avName=a=>(AVATARS.find(x=>x[0]===a)||[a,"animal"])[1];
-const DEFAULT_SETUP={players:[{name:"",age:"",av:"🦊"},{name:"",age:"",av:"🐻"}],cats:Object.keys(CATS),types:["mc","open"],per:5,voice:true,sound:true,shuffle:false,skip:true,skips:0};
+const DEFAULT_SETUP={players:[{name:"",age:"",av:"🦊"},{name:"",age:"",av:"🐻"}],cats:Object.keys(CATS),types:["mc","open"],per:5,voice:true,sound:true,shuffle:false,skip:true,skips:0,fifty:true,fifties:1};
 let setup=Object.assign({},DEFAULT_SETUP,store.get("pr_setup_v1",{}));
 function freeAvatar(except){const used=new Set(setup.players.filter((p,i)=>i!==except).map(p=>p.av));return (AVATARS.find(a=>!used.has(a[0]))||AVATARS[0])[0];}
 /* Fills gaps in settings saved by older versions (e.g. players with no animal yet). Runs on load and after a live update. */
@@ -968,6 +1470,8 @@ function normalizeSetup(){
   if(typeof setup.shuffle!=="boolean") setup.shuffle=false;
   if(typeof setup.skip!=="boolean") setup.skip=true;
   if(![0,1,2,3].includes(setup.skips)) setup.skips=0;
+  if(typeof setup.fifty!=="boolean") setup.fifty=true;
+  if(![0,1,2,3].includes(setup.fifties)) setup.fifties=1;
   if(state&&Array.isArray(state.players)) state.players.forEach((p,i)=>{ if(!AVATARS.some(a=>a[0]===p.av)){
     const m=setup.players.find(s=>s.name.trim()===p.name); p.av=m?m.av:AVATARS[i%AVATARS.length][0]; } });
 }
@@ -1008,7 +1512,8 @@ function startGame(){
   state.rounds=setup.per; state.roundCats=planTopics(setup.cats,state.rounds);
   state.roundModes=planModes(setup.types,state.rounds); state.mixed=setup.types.length>1;
   state.orders=planOrders(players.length,state.rounds,setup.shuffle);
-  state.skipLimit=setup.skip?setup.skips:null; state.shuffle=setup.shuffle;   // null: no skipping; 0: no limit (still one a turn); n: n per game
+  state.skipLimit=setup.skip?setup.skips:null; state.shuffle=setup.shuffle;
+  state.fiftyLimit=setup.fifty?setup.fifties:null;   // same as skips: null off, 0 no limit, n per player per game   // null: no skipping; 0: no limit (still one a turn); n: n per game
   showRound();
 }
 
@@ -1053,7 +1558,7 @@ function nextQuestion(first,prefix,delay){
   if(!q) q=pickFrom(mode==="open"?POOLS[cat].filter(x=>!x.mc):POOLS[cat],target,used);
   state.used.push(q.id); seen.add(q.id); saveSeen();
   state.q={...q}; state.mode=mode;
-  state.opts=shuffle([q.a,...q.w]); state.phase="ask"; state.picked=null; state.feedback=null;
+  state.opts=shuffle([q.a,...q.w]); state.phase="ask"; state.picked=null; state.feedback=null; state.gone=[];
   render(); window.scrollTo(0,0); readQuestion(prefix,delay);
 }
 
@@ -1239,7 +1744,7 @@ function minutesNote(){const n=setup.players.filter(p=>p.name.trim()).length||1;
   return `About ${Math.max(2,Math.round(n*setup.per*40/60))} minutes with ${n} player${n>1?"s":""}.`;}
 
 /* Setup is an intro screen, then four steps. Settings save as they change, so Back never loses anything. */
-const VERSION="2.3";   // bump with every change, so it's clear which version is on the phone
+const VERSION="2.5";   // bump with every change, so it's clear which version is on the phone
 const STEPS=[["players","Players"],["topics","Topics"],["questions","Questions"],["options","Game options"]];
 function renderSetup(){
   if(!STEPS.some(x=>x[0]===ui.step)) return renderIntro();
@@ -1310,6 +1815,12 @@ const STEP_HTML={
       <span class="label" id="h-skips">Skips each player gets per game</span>
       <div class="seg four" role="group" aria-labelledby="h-skips">${[[1,"1"],[2,"2"],[3,"3"],[0,"No limit"]].map(([v,t])=>`<button data-a="skips" data-v="${v}" aria-pressed="${setup.skips===v}">${t}</button>`).join("")}</div>
       <p class="note">A replacement question can't be skipped, so it's never more than one skip a turn.</p></div>`:""}
+    <div class="toggle"><div><strong>Allow 50/50 for players under 10</strong><p class="note">Takes away two wrong answers on a multiple choice question.</p></div>
+      <button class="switch" role="switch" data-a="opt-fifty" aria-checked="${setup.fifty}" aria-label="Allow 50/50 for players under 10"></button></div>
+    ${setup.fifty?`<div class="sub">
+      <span class="label" id="h-fifties">50/50 lifelines each player gets per game</span>
+      <div class="seg four" role="group" aria-labelledby="h-fifties">${[[1,"1"],[2,"2"],[3,"3"],[0,"No limit"]].map(([v,t])=>`<button data-a="fifties" data-v="${v}" aria-pressed="${setup.fifties===v}">${t}</button>`).join("")}</div>
+      <p class="note">One 50/50 a question at most. Not available in sudden death.</p></div>`:""}
   </section>
   <section class="panel" aria-labelledby="h-sound">
     <h2 id="h-sound">Sound</h2>
@@ -1338,6 +1849,19 @@ function scoresHTML(){
     <span class="a" aria-hidden="true">${p.av}</span>${esc(p.name)} <b>${p.score}</b>${p.streak>=3?` <span aria-label="${p.streak} in a row">🔥</span>`:""}</span>`).join("")}</div>`;
 }
 
+/* 50/50: for players under 10 on multiple choice questions. Takes away two wrong answers, at most once a question.
+   Off, a set number per player per game, or no limit. Not in sudden death, to keep it level. */
+const isUnder10=p=>parseInt(p.age,10)<10;
+const fiftiesLeft=p=>state.fiftyLimit?state.fiftyLimit-(p.fifties||0):Infinity;
+const fiftyOffered=()=>!state.sd&&state.fiftyLimit!=null&&state.mode==="mc"&&isUnder10(cur());
+const canFifty=()=>fiftyOffered()&&state.phase==="ask"&&!(state.gone||[]).length&&fiftiesLeft(cur())>0;
+function fiftyHTML(){
+  if(!fiftyOffered()) return "";
+  if((state.gone||[]).length) return `<span class="note">50/50 used</span>`;
+  const left=fiftiesLeft(cur());
+  if(left<=0) return `<span class="note">No 50/50s left</span>`;
+  return `<button class="btn btn-ghost btn-small" data-a="fifty">50/50${state.fiftyLimit?` (${left} left)`:""}</button>`;
+}
 /* Skips: off, a set number per player per game, or no limit. A replacement question can never be skipped. */
 const skipsLeft=p=>state.skipLimit?state.skipLimit-(p.skips||0):Infinity;
 const canSkip=()=>!state.sd&&state.skipLimit!=null&&!state.skipped&&skipsLeft(cur())>0;
@@ -1365,8 +1889,10 @@ function renderPlay(){
   if(state.mode==="mc"){
     body=state.opts.map((o,i)=>{
       let cls="",mark="";
+      const gone=(state.gone||[]).includes(i);
+      if(gone&&state.phase!=="done") cls="gone";
       if(state.phase==="done"){ if(o===q.a){cls="ok";mark="✓";} else if(i===state.picked){cls="no";mark="✗";} else cls="dim"; }
-      return `<button class="opt ${cls}" data-a="opt" data-i="${i}" ${state.phase==="done"?"disabled":""}><span class="k">${"ABCD"[i]}</span><span>${esc(o)}</span><span class="m" aria-hidden="true">${mark}</span></button>`;}).join("");
+      return `<button class="opt ${cls}" data-a="opt" data-i="${i}" ${state.phase==="done"||gone?"disabled":""}${gone?` aria-label="${esc(o)}, taken away"`:""}><span class="k">${"ABCD"[i]}</span><span>${esc(o)}</span><span class="m" aria-hidden="true">${mark}</span></button>`;}).join("");
     if(state.phase==="done"){
       const right=state.opts[state.picked]===q.a;
       body+=`<div class="result ${right?"ok":"no"}" role="status">${esc(state.feedback||(right?"Correct!":`It's ${q.a}.`))}${right?" 🎉":""}</div>
@@ -1392,7 +1918,7 @@ function renderPlay(){
   <section class="answers" aria-label="Answers">${body}</section>
   <div class="tools">
     ${Speech.ok&&setup.voice?`<button class="btn btn-ghost btn-small" data-a="say">${ICON_SPEAK} Read again</button>`:"<span></span>"}
-    ${state.phase!=="done"?skipHTML():""}
+    <div class="right">${state.phase!=="done"?fiftyHTML()+skipHTML():""}</div>
   </div>`;
 }
 
@@ -1507,6 +2033,16 @@ $app.addEventListener("click",e=>{
     case "opt-shuffle": setup.shuffle=!setup.shuffle; saveSetup(); render(); break;
     case "opt-skip": setup.skip=!setup.skip; saveSetup(); render(); break;
     case "skips": setup.skips=+b.dataset.v; saveSetup(); render(); break;
+    case "opt-fifty": setup.fifty=!setup.fifty; saveSetup(); render(); break;
+    case "fifties": setup.fifties=+b.dataset.v; saveSetup(); render(); break;
+    case "fifty": {
+      if(!canFifty()) break;
+      const wrong=state.opts.map((o,i)=>i).filter(i=>state.opts[i]!==state.q.a);
+      state.gone=shuffle(wrong).slice(0,2); cur().fifties=(cur().fifties||0)+1;
+      Sfx.pop(); render();
+      const left=state.opts.filter((o,i)=>!state.gone.includes(i));
+      Speech.say([`Is it ${left[0]}, or ${left[1]}?`]);
+      break;}
     case "start": case "again": ui.seenReset=false; startGame(); break;
     case "setup": Speech.stop(); state=null; ui.step="players"; render(); window.scrollTo(0,0); break;
     case "say": readQuestion(); break;

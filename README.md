@@ -4,7 +4,7 @@ An after-dinner family quiz for one phone passed round the table.
 
 **Play it:** https://bengammon.github.io/family-quiz-game/
 
-- Setup runs in steps after the intro screen: players, topics, questions, then game options (random player order each round, skipping on or off and how many skips each player gets per game, voice and sound).
+- Setup runs in steps after the intro screen: players, topics, questions, then game options (random player order each round, skipping on or off and how many skips each player gets per game, 50/50 on or off for players under 10 and how many they get per game, voice and sound).
 - Each player picks an animal and enters a name and age. Age sets the starting level, then difficulty adapts: harder after right answers, easier after wrong ones.
 - Questions are read aloud using the phone's built-in speech ("Sam. What is the capital of France?"). The host keeps it short to keep the game moving: one line to start each round ("Round 3: Disney."), and nothing spoken when an answer is marked.
 - Multiple choice and open questions (the table judges open answers). Either type can be turned off at the start. With both on, each round is all one type, so every player gets the same kind of question.
