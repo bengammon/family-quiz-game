@@ -31,6 +31,7 @@ img{max-width:100%}
   --fade-bg:#F1ECF6;
   --gk:#8DB8FF; --gk-ink:#0B2357; --geo:#57DCC9; --geo-ink:#04332C; --mus:#FF9EC2; --mus-ink:#4A0A24;
   --sci:#9BE06A; --sci-ink:#173A06; --mat:#FFB862; --mat-ink:#4A2500; --dis:#C9AEFF; --dis-ink:#2A0E66;
+  --rid:#F5C451; --rid-ink:#3D2A00; --xmas:#FF7A7A; --xmas-ink:#4A0606; --tf:#C2CCDD; --tf-ink:#1C2433;
   --o1:#FF9EC2; --o2:#FFD84D; --o3:#C9AEFF; --o4:#8EE6B4;
   --t1:#C2185B; --t2:#5B2FC7; --t3:#0B7A6E;
   --hand:#2B1B4A; --minute:#D6336C;
@@ -131,6 +132,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .opt.no{background:var(--bad-bg);border-color:var(--bad);color:var(--bad-ink)}
 .opt.dim{background:var(--fade-bg);color:var(--muted);box-shadow:none}
 .opt[disabled]{cursor:default}
+.fact{margin:0;padding:10px 14px;border-radius:16px;background:var(--card);border:2px solid var(--line);color:var(--ink)}
 .opt.gone{background:var(--fade-bg);color:var(--muted);box-shadow:none;text-decoration:line-through}
 .tools .right{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
 .reveal{background:var(--card);border:3px dashed var(--edge);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
@@ -1182,13 +1184,353 @@ mat: [
 [5,"What is 1/8 as a decimal?","0.125","0.8","0.18","0.25"],
 [5,"How many millilitres are in 3.5 litres?","3,500","350","35,000","3,050"],
 [5,"What is 15% of 200?","30","15","20","35"]
+],
+/* Riddles: pitched by level like everything else, so young players get simple 'What am I?' riddles
+   and older players get trickier wordplay. */
+rid: [
+[1,"I am yellow and long, and monkeys love to eat me. What am I?","A banana","An apple","A carrot","A lemon"],
+[1,"I have four legs and a tail, and I bark. What am I?","A dog","A cat","A cow","A duck"],
+[1,"I am round, I bounce, and you kick me in a football match. What am I?","A ball","A shoe","A goal","A whistle"],
+[1,"I am white and cold, and I fall from the sky in winter. What am I?","Snow","Rain","Sand","Sugar"],
+[1,"I have a face and two hands, but no arms or legs. What am I?","A clock","A doll","A robot","A mirror"],
+[1,"I shine in the sky in the day and keep you warm. What am I?","The Sun","The Moon","A star","A cloud"],
+[1,"I have lots of keys but I can't open any doors. What am I?","A piano","A lock","A car","A house"],
+[1,"I say 'quack' and love to swim in the pond. What am I?","A duck","A frog","A fish","A swan"],
+[1,"You sleep in me every night, and I have a pillow and a duvet. What am I?","A bed","A sofa","A bath","A chair"],
+[1,"I am full of water, and you splash in me when it has rained. What am I?","A puddle","A pond","A bath","A sink"],
+[1,"I am orange, I grow under the ground, and rabbits love me. What am I?","A carrot","An orange","A pumpkin","A potato"],
+[1,"I go up when the rain comes down. What am I?","An umbrella","A kite","A balloon","A rainbow"],
+[1,"I have a long neck and spots, and I eat leaves from tall trees. What am I?","A giraffe","An elephant","A zebra","A camel"],
+[1,"I have pages and a cover, and I tell you stories. What am I?","A book","A box","A TV","A letter"],
+[1,"I have bristles and you use me twice a day to keep your teeth clean. What am I?","A toothbrush","A comb","A sponge","A spoon"],
+[1,"I come in a cone and melt if you don't eat me fast. What am I?","Ice cream","A biscuit","Chocolate","Jelly"],
+[1,"I have wheels and pedals and you ride me to the park. What am I?","A bicycle","A car","A bus","A scooter"],
+[1,"I am a big grey animal with a trunk. What am I?","An elephant","A hippo","A rhino","A whale"],
+[1,"I am black and white and I eat bamboo. What am I?","A panda","A zebra","A penguin","A badger"],
+[1,"I fly in the sky on a string when it is windy. What am I?","A kite","A plane","A bird","A balloon"],
+[1,"I am cold and white, and you build me in the garden with a carrot nose. What am I?","A snowman","A scarecrow","A cloud","A ghost"],
+[1,"I live in a hive, I buzz, and I make honey. What am I?","A bee","A fly","A butterfly","A wasp"],
+[1,"I am something you open when someone knocks. What am I?","A door","A window","A box","A book"],
+[1,"I am made of glass, and when you look in me you see yourself. What am I?","A mirror","A window","A cup","A TV"],
+[1,"I have a shell and I move very slowly, leaving a shiny trail. What am I?","A snail","A tortoise","A crab","A worm"],
+[2,"What has to be broken before you can use it?","An egg","A window","A pencil","A promise"],
+[2,"What gets wetter the more it dries?","A towel","A sponge","Rain","A cloud"],
+[2,"What has one eye but cannot see?","A needle","A potato","A pirate","A storm"],
+[2,"What has hands but cannot clap?","A clock","A glove","A statue","A robot"],
+[2,"What has legs but cannot walk?","A table","A snake","A fish","A boat"],
+[2,"What has a neck but no head?","A bottle","A shirt","A giraffe","A guitar"],
+[2,"What has teeth but cannot bite?","A comb","A shark","A zip","A saw"],
+[2,"What can you catch but not throw?","A cold","A ball","A fish","A bus"],
+[2,"What goes up but never comes down?","Your age","A balloon","A rocket","The Sun"],
+[2,"What has a bed but never sleeps?","A river","A hotel","A cat","A baby"],
+[2,"What runs but never walks?","Water","A horse","A clock","A car"],
+[2,"What can you hold without touching it?","Your breath","A ball","A cup","Your hand"],
+[2,"What has a thumb and four fingers but is not alive?","A glove","A hand","A sock","A statue"],
+[2,"What kind of band never plays music?","A rubber band","A brass band","A boy band","A wedding band"],
+[2,"What has lots of ears but cannot hear?","Corn","A rabbit","A bat","A phone"],
+[2,"What is full of holes but can still hold water?","A sponge","A bucket","A net","A sieve"],
+[2,"What starts with a T, ends with a T, and has tea in it?","A teapot","A tent","A toilet","A tablet"],
+[2,"What do you call a bear with no teeth?","A gummy bear","A teddy bear","A polar bear","A brown bear"],
+[2,"What room has no doors and no windows?","A mushroom","A bathroom","A classroom","A bedroom"],
+[2,"What goes up and down but never moves?","Stairs","A lift","A yo-yo","A ball"],
+[2,"What has words but never speaks?","A book","A parrot","A radio","A teacher"],
+[2,"I am tall when I am young and short when I am old. What am I?","A candle","A tree","A pencil","A person"],
+[2,"What can fill a room but takes up no space?","Light","Air","Water","Furniture"],
+[2,"What has a head and a tail but no body?","A coin","A snake","A fish","A kite"],
+[2,"What building has the most stories?","A library","A skyscraper","A school","A hotel"],
+[3,"The more you take, the more you leave behind. What are they?","Footsteps","Photos","Breaths","Sweets"],
+[3,"What has cities but no houses, forests but no trees, and water but no fish?","A map","A globe","A painting","A dream"],
+[3,"What has a ring but no finger?","A telephone","A necklace","A shoe","A cup"],
+[3,"What belongs to you, but other people use it more than you do?","Your name","Your phone","Your house","Your toys"],
+[3,"What is always in front of you but can never be seen?","The future","Your nose","The air","Your shadow"],
+[3,"What can travel all around the world while staying in a corner?","A stamp","A spider","A clock","A plane"],
+[3,"If you have me, you want to share me. If you share me, you don't have me. What am I?","A secret","A sweet","A cold","A joke"],
+[3,"What gets bigger the more you take away from it?","A hole","A cake","A pile","A debt"],
+[3,"What comes once in a minute, twice in a moment, but never in a thousand years?","The letter M","A second","A blink","A heartbeat"],
+[3,"What word is spelled wrong in every dictionary?","Wrong","Dictionary","Spelling","Mistake"],
+[3,"What has a bottom at the top?","Your legs","A ladder","A mountain","A bottle"],
+[3,"What can you break without touching it?","A promise","A window","An egg","A plate"],
+[3,"What goes through towns and over hills but never moves?","A road","A train","A river","The wind"],
+[3,"I'm light as a feather, but even the strongest person can't hold me for long. What am I?","Your breath","A balloon","A bubble","A cloud"],
+[3,"What has a spine but no bones?","A book","A fish","A snake","A cactus"],
+[3,"Mary's mum has four children: April, May, June and who?","Mary","July","August","March"],
+[3,"What can run but never walks, has a mouth but never talks?","A river","A clock","A dog","A tap"],
+[3,"What five-letter word becomes shorter when you add two letters to it?","Short","Small","Brief","Quick"],
+[3,"What has 13 hearts but no other organs?","A pack of cards","A hospital","A love song","A valentine"],
+[3,"What invention lets you look right through a wall?","A window","A telescope","A camera","X-ray glasses"],
+[4,"What can you keep after giving it to someone?","Your word","A present","A sweet","Money"],
+[4,"Forward I am heavy, but backward I am not. What am I?","A ton","A weight","A brick","A stone"],
+[4,"What disappears as soon as you say its name?","Silence","A ghost","A secret","Darkness"],
+[4,"What runs all the way round a garden without moving?","A fence","A dog","A hose","A path"],
+[4,"I have keys but no locks, space but no room, and you can enter but not go inside. What am I?","A keyboard","A house","A car","A spaceship"],
+[4,"What begins with an E, ends with an E, but usually contains only one letter?","An envelope","An eye","An eagle","An engine"],
+[4,"What can be cracked, made, told and played?","A joke","An egg","A game","A story"],
+[4,"What is black when you buy it, red when you use it, and grey when you throw it away?","Charcoal","A match","Coffee","A candle"],
+[4,"I speak without a mouth and hear without ears. I have no body, but I come alive with the wind. What am I?","An echo","A ghost","A whistle","A radio"],
+[4,"A man was outside in the pouring rain with no hat or umbrella, yet not a single hair on his head got wet. Why?","He was bald","He ran fast","He wore a hood","It was a dream"],
+[4,"What has an eye but cannot see, and is strongest when it spins?","A hurricane","A needle","A potato","A spinning top"],
+[4,"Two fathers and two sons go fishing. They catch three fish, one each. How is that possible?","They are a grandfather, father and son","One didn't fish","One fish was shared","They caught a fourth later"],
+[4,"What tastes better than it smells?","Your tongue","Cheese","Coffee","A lemon"],
+[4,"What has a head and a foot and four legs, but no body?","A bed","A table","A chair","A horse"],
+[4,"What kind of tree can you carry in your hand?","A palm","An oak","A pine","A willow"],
+[4,"What has four wheels and flies?","A rubbish lorry","A plane","A kite","A helicopter"],
+[4,"Which month has 28 days?","All of them","February","Only February in a leap year","None of them"],
+[5,"The person who makes it sells it. The person who buys it never uses it. The person who uses it never knows. What is it?","A coffin","A gift","A ticket","A bed"],
+[5,"What English word has three double letters in a row?","Bookkeeper","Balloon","Committee","Mississippi"],
+[5,"What can you put in a bucket to make it lighter?","A hole","Air","Helium","Feathers"],
+[5,"A man pushes his car to a hotel and tells the owner he's bankrupt. Why?","He's playing Monopoly","His car broke down","He lost his wallet","He's a taxi driver"],
+[5,"What can go up a chimney down, but can't go down a chimney up?","An umbrella","Smoke","Santa","A bird"],
+[5,"I am an odd number. Take away a letter and I become even. What number am I?","Seven","Five","Nine","Eleven"],
+[5,"What gets sharper the more you use it?","Your brain","A knife","A pencil","Scissors"],
+[5,"Feed me and I live, give me a drink and I die. What am I?","Fire","A plant","A cat","A baby"],
+[5,"The more of me there is, the less you see. What am I?","Darkness","Light","Glasses","Sunshine"],
+[5,"What is seen in the middle of March and April that can't be seen at the beginning or end of either month?","The letter R","Easter","Spring","Rain"],
+[5,"What word in the English language does all of these: the first two letters mean a male, the first three a female, the first four a great man, and the whole word a great woman?","Heroine","Hermit","Heather","Heritage"],
+[5,"A girl fell off a 20-foot ladder but wasn't hurt. How?","She fell off the bottom step","She landed on a bed","She was wearing a helmet","She had a parachute"],
+[5,"I'm found in socks, scarves and mittens, and often in the paws of playful kittens. What am I?","Yarn","Fur","Buttons","Claws"]
+],
+/* Christmas: only offered from 1st December to 6th January (see CATS). */
+xmas: [
+[1,"What colour is Father Christmas's suit?","Red","Green","Blue","Purple"],
+[1,"What does Father Christmas say when he laughs?","Ho ho ho","Ha ha ha","Hee hee hee","Tee hee"],
+[1,"Which animals pull Father Christmas's sleigh?","Reindeer","Horses","Dogs","Penguins"],
+[1,"What do you hang up on Christmas Eve for Father Christmas to fill?","A stocking","A hat","A scarf","A glove"],
+[1,"Which reindeer has a shiny red nose?","Rudolph","Dasher","Comet","Prancer"],
+[1,"Where does Father Christmas live?","The North Pole","The South Pole","The Moon","Australia"],
+[1,"What do we put on top of the Christmas tree?","A star or an angel","A hat","A sock","A carrot"],
+[1,"Who helps Father Christmas make toys?","Elves","Fairies","Pixies","Goblins"],
+[1,"What do you build out of snow with a carrot for a nose?","A snowman","A sandcastle","A scarecrow","A bird box"],
+[1,"Which Christmas sweet is red and white and shaped like a walking stick?","A candy cane","A lollipop","A jelly bean","A mint"],
+[1,"What do we pull at Christmas dinner that goes bang?","A cracker","A balloon","A party popper","A whistle"],
+[1,"What comes out of a Christmas cracker, along with a joke and a toy?","A paper hat","A sock","A carrot","A card"],
+[1,"Which day comes just before Christmas Day?","Christmas Eve","Boxing Day","New Year's Day","Easter Sunday"],
+[1,"What do people leave out for Rudolph on Christmas Eve?","A carrot","A banana","A sandwich","A biscuit"],
+[1,"What do we decorate with lights and baubles at Christmas?","A Christmas tree","A bush","A fence","A car"],
+[1,"What do we wrap presents in?","Wrapping paper","Newspaper","Tin foil","Kitchen roll"],
+[1,"What do you call a calendar with little doors to open each day in December?","An advent calendar","A diary","A clock","A Christmas card"],
+[1,"What is the name of the snowman who comes to life in Frozen?","Olaf","Frosty","Sven","Kristoff"],
+[1,"What goes down the chimney on Christmas Eve, according to the story?","Father Christmas","The cat","A reindeer","A snowman"],
+[1,"In the Christmas story, which animal did Mary ride to Bethlehem?","A donkey","A horse","A camel","A cow"],
+[2,"In the Christmas story, in which town was Jesus born?","Bethlehem","Nazareth","Jerusalem","London"],
+[2,"How many wise men visited baby Jesus in the story?","3","2","4","12"],
+[2,"What is the day after Christmas Day called in the UK?","Boxing Day","Christmas Eve","Twelfth Night","New Year's Eve"],
+[2,"Which bird do lots of people eat for Christmas dinner in the UK?","Turkey","Chicken","Duck","Pigeon"],
+[2,"Which small green vegetables are a famous part of Christmas dinner?","Brussels sprouts","Peas","Broccoli","Green beans"],
+[2,"What do people traditionally kiss under at Christmas?","Mistletoe","Holly","Ivy","A star"],
+[2,"Which prickly plant has red berries and is used as a Christmas decoration?","Holly","Mistletoe","Ivy","Heather"],
+[2,"In the song, how many days of Christmas are there?","12","10","7","25"],
+[2,"What do people traditionally write to Father Christmas?","A letter","A recipe","A poem","A shopping list"],
+[2,"What does the Grinch try to steal?","Christmas","The snow","The reindeer","A turkey"],
+[2,"In the film Home Alone, what is the name of the boy left behind?","Kevin","Kyle","Kenny","Keith"],
+[2,"Which Christmas character in a Raymond Briggs story flies through the sky with a boy?","The Snowman","Father Christmas","Rudolph","The Gingerbread Man"],
+[2,"What shape are gingerbread biscuits often made in?","A person","A square","A fish","A car"],
+[2,"What is the name of the green character who hates Christmas in the Dr Seuss story?","The Grinch","Scrooge","Shrek","The Hulk"],
+[2,"What do we call the songs people sing at Christmas, often going door to door?","Carols","Lullabies","Anthems","Shanties"],
+[2,"What fruit is a Christmas pudding mainly made with?","Dried fruit","Apples","Bananas","Strawberries"],
+[2,"What do some people pour over the Christmas pudding and set on fire?","Brandy","Custard","Gravy","Lemonade"],
+[2,"In The Polar Express, where does the train take the children?","The North Pole","The South Pole","The Moon","Lapland"],
+[2,"Which Christmas song is about a reindeer that the others laughed at?","Rudolph the Red-Nosed Reindeer","Jingle Bells","Frosty the Snowman","Deck the Halls"],
+[2,"What is the name of Father Christmas's wife in many stories?","Mrs Claus","Mrs Kringle","Mrs Nicholas","Mrs Frost"],
+[3,"On which day do many people take their Christmas decorations down?","Twelfth Night","Boxing Day","New Year's Day","Valentine's Day"],
+[3,"What gifts did the wise men bring to baby Jesus?","Gold, frankincense and myrrh","Gold, silver and bronze","Bread, wine and honey","Toys, sweets and clothes"],
+[3,"Who wrote the story A Christmas Carol?","Charles Dickens","Roald Dahl","Jane Austen","William Shakespeare"],
+[3,"In A Christmas Carol, what is the name of the grumpy old man?","Ebenezer Scrooge","Jacob Marley","Bob Cratchit","Tiny Tim"],
+[3,"In A Christmas Carol, how many spirits of Christmas visit Scrooge after Marley's ghost?","3","2","4","5"],
+[3,"What is the name of the small boy in Bob Cratchit's family in A Christmas Carol?","Tiny Tim","Little John","Small Sam","Young Tom"],
+[3,"Which country is said to have given Britain the Christmas tree tradition, thanks to Prince Albert?","Germany","France","Norway","Sweden"],
+[3,"Which city gives London a big Christmas tree for Trafalgar Square every year?","Oslo","Stockholm","Copenhagen","Berlin"],
+[3,"In which Finnish region is Father Christmas often said to live?","Lapland","Bavaria","Siberia","Greenland"],
+[3,"What is the American name for Father Christmas?","Santa Claus","Saint Nick","Kris Kringle","Old Man Winter"],
+[3,"In the film Elf, who plays Buddy?","Will Ferrell","Jim Carrey","Tim Allen","Adam Sandler"],
+[3,"In the song The Twelve Days of Christmas, what are there five of?","Gold rings","Turtle doves","French hens","Calling birds"],
+[3,"In The Twelve Days of Christmas, how many lords are a-leaping?","10","8","11","12"],
+[3,"Which monarch gives a Christmas Day message on TV and radio every year?","The King","The Prime Minister","The Archbishop","The Mayor of London"],
+[3,"Which famous Christmas film features Clarence, an angel trying to earn his wings?","It's a Wonderful Life","Miracle on 34th Street","The Santa Clause","Love Actually"],
+[3,"In The Nightmare Before Christmas, what is the name of the Pumpkin King?","Jack Skellington","Oogie Boogie","Sally","Zero"],
+[3,"Which tin of chocolates, with the Green Triangle and the Purple One, is a Christmas favourite?","Quality Street","Roses","Celebrations","Heroes"],
+[3,"Which shop's Christmas TV adverts are famous for making people cry, with characters like Monty the Penguin?","John Lewis","Tesco","Boots","Argos"],
+[3,"In which country did the tradition of the Christmas pantomime become popular?","Britain","America","France","Australia"],
+[3,"In a pantomime, what does the audience shout when the villain sneaks up behind the hero?","He's behind you!","Look out below!","Run away!","Hello there!"],
+[3,"What is the name of the Grinch's dog?","Max","Rex","Spot","Buddy"],
+[4,"What is the name of the day when families stir the Christmas pudding and make a wish?","Stir-up Sunday","Pudding Monday","Wish Wednesday","Mixing Day"],
+[4,"What is the name of the Christmas Eve service held late at night?","Midnight Mass","Evensong","Matins","Vespers"],
+[4,"On which date is the Feast of the Epiphany, when the wise men are remembered?","6th January","1st January","26th December","2nd February"],
+[4,"Which Christmas carol was written by the Austrian priest Joseph Mohr?","Silent Night","O Come, All Ye Faithful","Away in a Manger","Ding Dong Merrily on High"],
+[4,"Good King Wenceslas was a real duke of Bohemia. Which modern country is Bohemia part of?","The Czech Republic","Poland","Hungary","Germany"],
+[4,"In which year did Charles Dickens publish A Christmas Carol?","1843","1793","1901","1865"],
+[4,"Which Queen started the tradition of the royal Christmas broadcast on TV in 1957?","Elizabeth II","Victoria","Mary","Elizabeth I"],
+[4,"Which king gave the first royal Christmas radio broadcast in 1932?","George V","George VI","Edward VII","Edward VIII"],
+[4,"What is Boxing Day called in Ireland?","St Stephen's Day","St Patrick's Day","St Andrew's Day","St George's Day"],
+[4,"Which band had the 1973 Christmas hit Merry Xmas Everybody?","Slade","Wizzard","The Wombles","Queen"],
+[4,"Which singer had the Christmas hit Last Christmas with Andrew Ridgeley?","George Michael","Elton John","Cliff Richard","Shakin' Stevens"],
+[4,"Which band sang Fairytale of New York with Kirsty MacColl?","The Pogues","Slade","Wham!","The Waterboys"],
+[4,"What is the name of the Christmas Eve tradition in Iceland where people give each other books?","Jólabókaflóð","Hygge","Fika","Lagom",1],
+[4,"In which country do lots of families eat KFC for Christmas dinner?","Japan","China","Mexico","Canada"],
+[4,"What is a Yule log usually made of today?","Chocolate sponge cake","Wood","Gingerbread","Marzipan"],
+[4,"In The Snowman, who wrote the song Walking in the Air?","Howard Blake","Raymond Briggs","Aled Jones","Andrew Lloyd Webber"],
+[4,"In which modern country was Saint Nicholas, who inspired Santa, a bishop?","Turkey","Greece","Italy","Germany"],
+[5,"In Love Actually, the Prime Minister dances round Downing Street to a song by which group?","The Pointer Sisters","Wham!","ABBA","Take That"],
+[5,"What was the first Christmas number one single in the UK, in 1952?","Here in My Heart","White Christmas","Jingle Bell Rock","Rudolph the Red-Nosed Reindeer"],
+[5,"In The Twelve Days of Christmas, how many gifts are given in total across all twelve days?","364","78","144","300"],
+[5,"Which Roman winter festival is thought to have influenced some Christmas traditions?","Saturnalia","Lupercalia","Floralia","Bacchanalia"],
+[5,"In what year was the first commercial Christmas card sent in Britain?","1843","1901","1765","1880"],
+[5,"Who invented the Christmas cracker in the 1840s?","Tom Smith","Henry Cole","Charles Dickens","Prince Albert"],
+[5,"In which country did the tradition of the advent wreath begin?","Germany","Sweden","Austria","Denmark"],
+[5,"In A Christmas Carol, what was the name of Scrooge's dead business partner?","Jacob Marley","Bob Cratchit","Fezziwig","Fred"],
+[5,"Which Christmas plant with red leaves is named after a US ambassador to Mexico?","Poinsettia","Amaryllis","Christmas cactus","Holly"],
+[5,"Which reindeer names begin with D?","Dasher, Dancer and Donner","Dasher and Dancer only","Donner and Dixie","Dancer, Dash and Dot",1],
+[5,"In Home Alone, what are the two burglars called as a gang?","The Wet Bandits","The Sticky Bandits","The Night Robbers","The Snow Thieves"]
 ]
 };
 
+/* ---------- True or False ----------
+   Row format: [difficulty 1-5, statement, true or false, a short fact shown after answering].
+   Myths (false) are mixed in at every level, so "it sounds surprising" isn't a giveaway. */
+const TRUEFALSE = [
+[1,"Cows say 'moo'.",true,"Cows moo to talk to each other, especially to their calves."],
+[1,"Fish can live out of water.",false,"Most fish need water to breathe through their gills."],
+[1,"A spider has 8 legs.",true,"All spiders have eight legs. Insects have six."],
+[1,"Bananas are blue.",false,"Ripe bananas are yellow. Unripe ones are green."],
+[1,"The Sun is hot.",true,"The surface of the Sun is about 5,500 degrees Celsius."],
+[1,"Snow is warm.",false,"Snow is frozen water, so it's very cold."],
+[1,"Birds have feathers.",true,"Birds are the only animals with feathers."],
+[1,"A week has 10 days.",false,"A week has 7 days."],
+[1,"Ducks can swim.",true,"Ducks have webbed feet that work like paddles."],
+[1,"Elephants are smaller than mice.",false,"Elephants are the biggest land animals. Mice are tiny."],
+[1,"Ice cream is cold.",true,"Ice cream is frozen, which is why it melts on a hot day."],
+[1,"Cats bark.",false,"Cats miaow and purr. Dogs bark."],
+[1,"Apples grow on trees.",true,"Apples grow on apple trees in orchards."],
+[1,"The Moon is made of cheese.",false,"The Moon is made of rock and dust."],
+[1,"Frogs can jump.",true,"Some frogs can jump more than 20 times their own length."],
+[1,"Carrots grow on trees.",false,"Carrots are roots, so they grow under the ground."],
+[1,"A triangle has 3 sides.",true,"Tri means three, like a tricycle with three wheels."],
+[1,"Penguins can fly.",false,"Penguins can't fly, but they're brilliant swimmers."],
+[1,"Bees make honey.",true,"Bees make honey from the nectar they collect from flowers."],
+[1,"Sheep give us wool.",true,"Sheep are sheared once a year, and their wool is spun into yarn."],
+[1,"Christmas Day is in July.",false,"Christmas Day is on 25th December."],
+[1,"Grass is usually green.",true,"Grass is green because of chlorophyll, which helps it use sunlight."],
+[1,"A tiger has stripes.",true,"No two tigers have exactly the same stripes."],
+[1,"Snakes have legs.",false,"Snakes have no legs. They move by bending their bodies."],
+[2,"A tomato is a fruit.",true,"Tomatoes grow from flowers and hold seeds, so scientists call them fruit."],
+[2,"Bats are blind.",false,"Bats can see. Many also use echoes to find their way in the dark."],
+[2,"An octopus has three hearts.",true,"Two hearts pump blood to the gills and one pumps it round the body."],
+[2,"The Sun is a star.",true,"The Sun is our closest star. It just looks bigger because it's near."],
+[2,"Spiders are insects.",false,"Spiders are arachnids. Insects have six legs, spiders have eight."],
+[2,"Whales are fish.",false,"Whales are mammals. They breathe air and feed their babies milk."],
+[2,"A baby kangaroo is called a joey.",true,"Joeys live in their mum's pouch for months after they're born."],
+[2,"The Earth goes round the Sun.",true,"It takes the Earth about a year to go once round the Sun."],
+[2,"Penguins live at the North Pole.",false,"Wild penguins live in the southern half of the world, like Antarctica."],
+[2,"Polar bears live in the Arctic.",true,"Polar bears live around the North Pole, in the Arctic."],
+[2,"A butterfly starts life as a caterpillar.",true,"Caterpillars turn into butterflies inside a chrysalis."],
+[2,"Mount Everest is the tallest mountain in the world.",true,"Everest is about 8,849 metres above sea level."],
+[2,"Lightning never strikes the same place twice.",false,"Lightning often strikes tall places again and again. Tall buildings get hit many times a year."],
+[2,"There are 100 years in a century.",true,"A century is 100 years. A millennium is 1,000."],
+[2,"Goldfish only remember things for three seconds.",false,"Goldfish can remember things for months."],
+[2,"Ostriches bury their heads in the sand.",false,"They don't. They lie low to the ground, which can look like it from far away."],
+[2,"Mars is called the Red Planet.",true,"Mars looks red because of rusty iron in its dust."],
+[2,"Humans have four lungs.",false,"People have two lungs."],
+[2,"Sharks are mammals.",false,"Sharks are fish. They breathe through gills."],
+[2,"Chocolate comes from cocoa beans.",true,"Cocoa beans grow in pods on the cacao tree."],
+[2,"Hedgehogs eat mostly fruit.",false,"Hedgehogs mostly eat beetles, worms, slugs and other creepy-crawlies."],
+[2,"A group of lions is called a pride.",true,"A pride is usually a few lions and lionesses and their cubs."],
+[2,"The Pacific is the biggest ocean.",true,"The Pacific is bigger than all the land on Earth put together."],
+[2,"Wales has a dragon on its flag.",true,"The red dragon, Y Ddraig Goch, is on the Welsh flag."],
+[3,"Strawberries have their seeds on the outside.",true,"A strawberry has around 200 seeds on its skin."],
+[3,"Humans and dinosaurs lived at the same time.",false,"The last dinosaurs died out about 66 million years before humans."],
+[3,"Sound travels faster than light.",false,"Light is much faster, which is why you see lightning before you hear thunder."],
+[3,"Owls can turn their heads all the way round, 360 degrees.",false,"Owls can turn their heads about 270 degrees, three-quarters of the way round."],
+[3,"The Great Wall of China can be seen from the Moon with the naked eye.",false,"It's far too narrow to see from the Moon. Astronauts say it's hard to spot even from much closer."],
+[3,"Venus is the hottest planet in our solar system.",true,"Venus's thick clouds trap heat, so it's hotter than Mercury."],
+[3,"Your fingernails grow faster than your toenails.",true,"Fingernails grow about three times faster than toenails."],
+[3,"Koalas are bears.",false,"Koalas are marsupials, like kangaroos. They carry their babies in a pouch."],
+[3,"Water boils at a lower temperature at the top of a mountain.",true,"Air pressure is lower up high, so water boils below 100 degrees."],
+[3,"Chameleons change colour only to hide.",false,"They also change colour to show their mood and to warm up or cool down."],
+[3,"Glass is made from sand.",true,"Glass is made by melting sand at very high temperatures."],
+[3,"Bulls are made angry by the colour red.",false,"Bulls are colour-blind to red. It's the movement of the cape that they react to."],
+[3,"A day on Venus is longer than a year on Venus.",true,"Venus spins so slowly that it goes round the Sun before it turns once."],
+[3,"Peanuts are nuts.",false,"Peanuts are legumes, like peas and beans. They grow underground."],
+[3,"Rabbits' teeth never stop growing.",true,"Rabbits wear their teeth down by chewing hay and grass."],
+[3,"There are more stars in the universe than grains of sand on all of Earth's beaches.",true,"Scientists think there are more stars than grains of sand, by a long way."],
+[3,"The Tower of London once kept lions.",true,"The Tower kept a royal zoo, with lions, for hundreds of years."],
+[3,"London is the capital of the UK and also of England.",true,"London is the capital of both. Edinburgh, Cardiff and Belfast are the other capitals."],
+[3,"An ostrich's eye is bigger than its brain.",true,"Each ostrich eye is about 5 centimetres across, bigger than its brain."],
+[3,"Honey can last for thousands of years without going off.",true,"Pots of honey found in ancient Egyptian tombs were still edible."],
+[3,"The Eiffel Tower is in Rome.",false,"The Eiffel Tower is in Paris, France."],
+[3,"Sea otters hold hands while they sleep.",true,"They hold paws so they don't drift apart while floating."],
+[3,"The human body has more than 200 bones.",true,"An adult has 206 bones. Babies are born with around 300 that join together."],
+[3,"Sloths can hold their breath longer than dolphins.",true,"Sloths can hold their breath for up to 40 minutes by slowing their heart."],
+[3,"If you touch a baby bird, its mum will abandon it.",false,"Most birds have a poor sense of smell, and parents usually come back. It's still best to leave them be."],
+[3,"Camels store water in their humps.",false,"Their humps store fat, which gives them energy when food is scarce."],
+[3,"Dogs can only see in black and white.",false,"Dogs see some colours, mostly blues and yellows."],
+[3,"A coin dropped from the top of a skyscraper could kill someone.",false,"Air slows a small coin down so much that it would sting, not kill."],
+[4,"Napoleon was unusually short.",false,"He was about 1.7 metres, average for his time. The myth came from French and British inches being different."],
+[4,"The Great Fire of London started in a bakery.",true,"It began in Thomas Farriner's bakery on Pudding Lane in 1666."],
+[4,"Vikings wore horned helmets.",false,"There's no evidence of this. The idea comes from costumes in 19th-century operas."],
+[4,"Mount Everest grows a few millimetres taller each year.",true,"The Indian plate is still pushing into Asia, lifting the Himalayas."],
+[4,"Bananas are berries, but strawberries aren't.",true,"To a botanist, a berry comes from one flower with one ovary, which fits bananas but not strawberries."],
+[4,"A teaspoon of honey is the life's work of about 12 bees.",true,"Each worker bee makes only about a twelfth of a teaspoon of honey in her life."],
+[4,"Diamonds are made of carbon.",true,"Diamonds are carbon atoms packed tightly together, deep underground."],
+[4,"We only use 10% of our brains.",false,"Brain scans show we use nearly all of our brain, just not all at once."],
+[4,"The Atlantic Ocean is saltier than the Pacific.",true,"The Atlantic loses more water to evaporation, which leaves more salt behind."],
+[4,"Oxford University is older than the Aztec Empire.",true,"Teaching at Oxford began by 1096. The Aztec city of Tenochtitlan was founded in 1325."],
+[4,"Australia is wider than the Moon.",true,"Australia is about 4,000 km across. The Moon is about 3,475 km wide."],
+[4,"Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.",true,"The Great Pyramid was about 2,500 years old when Cleopatra was born."],
+[4,"Shakespeare was born and died on the same date, 23rd April.",true,"He's traditionally said to be born on 23rd April 1564 and died on 23rd April 1616."],
+[4,"The Mona Lisa has no eyebrows.",true,"Look closely and there are no clear eyebrows or eyelashes."],
+[4,"Big Ben is the name of the clock tower.",false,"Big Ben is the great bell. The tower is called the Elizabeth Tower."],
+[4,"Scotland's national animal is the unicorn.",true,"The unicorn has been a Scottish symbol since the 1300s."],
+[4,"An adult human has more bones than a newborn baby.",false,"Babies have around 300 bones. Many join together as they grow, leaving 206."],
+[4,"The Sahara is the biggest desert in the world.",false,"Antarctica is the biggest desert. The Sahara is the biggest hot desert."],
+[4,"Goats have rectangular pupils.",true,"Their wide pupils help them see danger coming from almost all around."],
+[4,"The first tea bags were made of silk.",true,"Early tea bags in the 1900s were small silk pouches."],
+[4,"Neil Armstrong said 'That's one small step for man' when he stepped onto the Moon.",true,"He later said he meant 'a man', but the 'a' wasn't heard."],
+[4,"Bats are the only mammals that can truly fly.",true,"Flying squirrels can only glide. Bats flap their wings."],
+[4,"The Statue of Liberty was a gift from France.",true,"France gave it to the USA, and it was finished in 1886."],
+[4,"Lemmings jump off cliffs on purpose.",false,"The myth spread from a 1958 nature film that staged the scene."],
+[4,"Your hair and nails keep growing after you die.",false,"The skin dries and shrinks back, which only makes them look longer."],
+[4,"Shaving makes hair grow back thicker.",false,"Shaved hair has a blunt tip, so it feels coarser, but it's no thicker."],
+[4,"Measured from its base to its peak, Everest is the tallest mountain on Earth.",false,"Mauna Kea in Hawaii is taller from base to peak, but most of it is under the sea."],
+[4,"Columbus sailed to prove the world was round.",false,"Educated people had known the Earth was round for nearly 2,000 years."],
+[4,"The blood in your veins is blue.",false,"Blood is always red. Veins just look blue through your skin."],
+[4,"Thomas Edison invented the very first electric light bulb.",false,"Inventors such as Joseph Swan made bulbs earlier. Edison made a long-lasting one that sold well."],
+[5,"The Hundred Years' War lasted exactly 100 years.",false,"It lasted 116 years, from 1337 to 1453."],
+[5,"Sharks existed before trees.",true,"Sharks appeared about 450 million years ago, trees about 385 million years ago."],
+[5,"There is a town in Norway called Hell.",true,"Hell is a village near Trondheim, and it does freeze over in winter."],
+[5,"A jiffy is a real unit of time.",true,"In physics, a jiffy can mean the time light takes to travel one centimetre."],
+[5,"Wombat poo is cube-shaped.",true,"Wombats' guts shape their poo into cubes, which don't roll away."],
+[5,"Einstein failed maths at school.",false,"He was excellent at maths. The myth may come from a mix-up over Swiss school grades."],
+[5,"The shortest war in history lasted under an hour.",true,"The Anglo-Zanzibar War of 1896 lasted about 38 to 45 minutes."],
+[5,"Queen Elizabeth II was a trained mechanic.",true,"She trained as a mechanic and driver in the Second World War."],
+[5,"The dot over a lower-case i or j is called a tittle.",true,"Tittle is the real name for the dot over an i or a j."],
+[5,"The Eiffel Tower can be over 10 centimetres taller in summer.",true,"Heat makes the iron expand, so it grows a little in hot weather."],
+[5,"Lobsters were once so common they were fed to prisoners.",true,"In colonial America, lobster was cheap food for servants and prisoners."],
+[5,"A group of flamingos is called a flamboyance.",true,"Flamboyance suits their bright pink feathers."],
+[5,"Antarctica has no time zone of its own, so research bases choose one.",true,"Most bases use the time of the country that runs them or supplies them."],
+[5,"Mosquitoes are the deadliest animals to humans.",true,"By spreading diseases like malaria, mosquitoes cause more human deaths than any other animal."],
+[5,"Hawaiian pizza was invented in Hawaii.",false,"It was invented in Canada in 1962 by Sam Panopoulos."],
+[5,"The Romans used urine to clean their teeth.",true,"Urine contains ammonia, which helped whiten teeth. Romans really did try it."],
+[5,"Glass is a slow-flowing liquid, which is why old windows are thicker at the bottom.",false,"Glass is a solid. Old panes were uneven when made, and often fitted thick side down."],
+[5,"Marie Antoinette said 'Let them eat cake'.",false,"There's no record of her saying it. The story was around before she was queen."],
+[5,"In Mary Shelley's novel, the monster is called Frankenstein.",false,"Victor Frankenstein is the scientist. His creation is never given a name."],
+[5,"Sherlock Holmes says 'Elementary, my dear Watson' in Arthur Conan Doyle's stories.",false,"That exact line never appears in the original stories."],
+[5,"The Great Fire of London killed thousands of people.",false,"Only a handful of deaths were recorded, though the real number may be higher."],
+[5,"Water swirls down the plughole the other way in Australia because of the Earth's spin.",false,"The Earth's spin is far too weak to affect a sink. The shape of the basin matters more."],
+[5,"Fortune cookies come from China.",false,"They were made popular in California, probably by Japanese immigrants."],
+[5,"Henry VIII had all but one of his wives beheaded.",false,"Two of his six wives were beheaded: Anne Boleyn and Catherine Howard."],
+[5,"Goldfish turn white if you keep them in the dark.",true,"Goldfish need light to keep their colour, so they fade in the dark."]
+];
+
+/* A topic with season() is only offered when it returns true. */
+const isXmasSeason=(d=new Date())=>d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6);
 const CATS = {
   gk:{name:"General Knowledge",icon:"💡"}, geo:{name:"Geography",icon:"🌍"}, mus:{name:"Music",icon:"🎵"},
-  sci:{name:"Science",icon:"🔬"}, mat:{name:"Maths",icon:"🔢"}, dis:{name:"Disney",icon:"🏰"}
+  sci:{name:"Science",icon:"🔬"}, mat:{name:"Maths",icon:"🔢"}, dis:{name:"Disney",icon:"🏰"},
+  rid:{name:"Riddles",icon:"🧩"}, tf:{name:"True or False",icon:"✅"},
+  xmas:{name:"Christmas",icon:"🎄",season:isXmasSeason}
 };
+const catOn=k=>!!CATS[k]&&(!CATS[k].season||CATS[k].season());
+/* The topics picked in setup that are on offer today. */
+const pickedCats=()=>setup.cats.filter(catOn);
 
 /* ---------- Flags (drawn, so they work offline) ---------- */
 const FLAGS = [
@@ -1256,6 +1598,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 
 /* Build pools */
 const POOLS={};
+POOLS.tf=TRUEFALSE.map(r=>({id:"tf:"+hash(r[1]),cat:"tf",d:r[0],q:r[1],a:r[2]?"True":"False",w:[r[2]?"False":"True"],note:r[3],tf:true}));
 for(const c in BANK){POOLS[c]=BANK[c].map(r=>({id:c+":"+hash(r[1]+"|"+r[2]+"|"+(r[7]||"")),cat:c,d:r[0],q:r[1],a:r[2],w:[r[3],r[4],r[5]],mc:r[6]===1,e:r[7]||null}));}
 const FLAGPOOL=FLAGS.map(f=>({id:"flag:"+f[0],cat:"geo",d:f[1],q:"Which country does this flag belong to?",a:f[0].replace(/^the /,"").replace(/^./,m=>m.toUpperCase()),
   name:f[0],spec:f[2],flag:true}));
@@ -1269,12 +1612,12 @@ const saveSeen=()=>store.set("pr_seen_v1",[...seen].slice(-4000));
    that group is put back in the pot. */
 function seenStats(){
   const by={};
-  for(const c in CATS){const pool=(POOLS[c]||[]).concat(c==="geo"?FLAGPOOL:[]);by[c]={total:pool.length,had:pool.filter(q=>seen.has(q.id)).length};}
+  for(const c in CATS){ if(!catOn(c)) continue; const pool=(POOLS[c]||[]).concat(c==="geo"?FLAGPOOL:[]);by[c]={total:pool.length,had:pool.filter(q=>seen.has(q.id)).length};}
   const had=Object.values(by).reduce((a,x)=>a+x.had,0);
-  return {had,total:BANK_COUNT,by};
+  return {had,total:Object.values(by).reduce((a,x)=>a+x.total,0),by};
 }
 /* Topics with few unseen questions left: under 10, or under a fifth of the topic. */
-const lowTopics=st=>Object.keys(CATS).filter(c=>{const x=st.by[c],left=x.total-x.had;return x.total&&x.had&&(left<10||left<x.total/5);});
+const lowTopics=st=>Object.keys(st.by).filter(c=>{const x=st.by[c],left=x.total-x.had;return x.total&&x.had&&(left<10||left<x.total/5);});
 
 /* Pick the closest-difficulty unseen question from a pool */
 function pickFrom(pool,target,used){
@@ -1284,7 +1627,10 @@ function pickFrom(pool,target,used){
   if(!fresh.length) fresh=pool.filter(q=>!used.has(q.id));
   if(!fresh.length) fresh=pool;
   const best=fresh.filter(q=>Math.abs(q.d-target)<=0.6);
-  return pick(best.length?best:fresh);
+  if(best.length) return pick(best);
+  /* Nothing close left (a long game on a small topic): take the nearest level there is, never a random one. */
+  const gap=Math.min(...fresh.map(q=>Math.abs(q.d-target)));
+  return pick(fresh.filter(q=>Math.abs(q.d-target)<=gap+0.5));
 }
 
 /* ---------- Generated maths ---------- */
@@ -1466,6 +1812,14 @@ function normalizeSetup(){
   if(typeof setup.sound!=="boolean") setup.sound=true;
   if(typeof setup.voice!=="boolean") setup.voice=true;
   if(!Array.isArray(setup.cats)) setup.cats=Object.keys(CATS);
+  /* Topics added in an update are switched on once for phones that already have saved settings.
+     knownCats lists the topics a phone has been offered; before it existed that was the original six. */
+  if(!Array.isArray(setup.knownCats)) setup.knownCats=["gk","geo","mus","sci","mat","dis"];
+  Object.keys(CATS).forEach(k=>{ if(!setup.knownCats.includes(k)){ setup.knownCats.push(k); if(!setup.cats.includes(k)) setup.cats.push(k); } });
+  setup.cats=setup.cats.filter(k=>CATS[k]);
+  /* Christmas switches itself on once each season, so it's there in December without anyone looking for it. */
+  const xmasYear=(d=>d.getMonth()===0?d.getFullYear()-1:d.getFullYear())(new Date());
+  if(isXmasSeason()&&setup.xmasSeason!==xmasYear){ setup.xmasSeason=xmasYear; if(!setup.cats.includes("xmas")) setup.cats.push("xmas"); }
   if(!Array.isArray(setup.types)) setup.types=["mc","open"];
   if(typeof setup.shuffle!=="boolean") setup.shuffle=false;
   if(typeof setup.skip!=="boolean") setup.skip=true;
@@ -1503,13 +1857,13 @@ const posName=n=>n+(/s$/i.test(n)?"'":"'s");
 function startGame(){
   const players=setup.players.map(p=>({name:p.name.trim(),age:p.age,av:p.av})).filter(p=>p.name);
   if(!players.length){ui.error="Add at least one player's name to start.";render();return;}
-  if(!setup.cats.length){ui.error="Pick at least one topic.";render();return;}
+  if(!pickedCats().length){ui.error="Pick at least one topic.";render();return;}
   if(!setup.types.length){ui.error="Pick at least one question type.";render();return;}
   ui.error=""; ui.pickFor=null;
   state={players:players.map(p=>({...p,score:0,r:startRating(p.age),streak:0,best:0,answered:0})),
     total:players.length*setup.per,turn:0,used:[],q:null,mode:null,opts:[],phase:"ask",picked:null,screen:"play"};
   try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{});}catch(e){}
-  state.rounds=setup.per; state.roundCats=planTopics(setup.cats,state.rounds);
+  state.rounds=setup.per; state.roundCats=planTopics(pickedCats(),state.rounds);
   state.roundModes=planModes(setup.types,state.rounds); state.mixed=setup.types.length>1;
   state.orders=planOrders(players.length,state.rounds,setup.shuffle);
   state.skipLimit=setup.skip?setup.skips:null; state.shuffle=setup.shuffle;
@@ -1540,10 +1894,13 @@ function planModes(types,rounds){
   if(rounds%2&&Math.random()<.5) out=out.map(m=>m==="mc"?"open":"mc");
   return out;
 }
-const roundMode=()=>state.sd?state.sd.mode:(state.roundModes&&state.roundModes[state.round-1])||"mc";
+/* Riddles are always open answer: guessing is the fun, and options give the game away. */
+const FIXED_MODE={rid:"open",tf:"tf"};   // topics that are always one type, whatever's picked in setup
+const roundMode=()=>FIXED_MODE[roundCat()]||(state.sd?state.sd.mode:(state.roundModes&&state.roundModes[state.round-1])||"mc");
 const MODE_NAME={mc:"Multiple choice",open:"Open answer"};
+const KIND_NAME={...MODE_NAME,tf:"True or false"};   // round labels; True or False isn't a choice in setup
 /* The current round's topic. Falls back to a random chosen topic for games saved before rounds had topics. */
-const roundCat=()=>{ if(state.sd) return state.sd.cat; if(!state.roundCats) state.roundCats=planTopics(setup.cats.length?setup.cats:Object.keys(CATS),state.rounds||setup.per);
+const roundCat=()=>{ if(state.sd) return state.sd.cat; if(!state.roundCats) state.roundCats=planTopics(pickedCats().length?pickedCats():Object.keys(CATS).filter(catOn),state.rounds||setup.per);
   return state.roundCats[state.round-1]||state.roundCats[0]; };
 
 function nextQuestion(first,prefix,delay){
@@ -1558,7 +1915,7 @@ function nextQuestion(first,prefix,delay){
   if(!q) q=pickFrom(mode==="open"?POOLS[cat].filter(x=>!x.mc):POOLS[cat],target,used);
   state.used.push(q.id); seen.add(q.id); saveSeen();
   state.q={...q}; state.mode=mode;
-  state.opts=shuffle([q.a,...q.w]); state.phase="ask"; state.picked=null; state.feedback=null; state.gone=[];
+  state.opts=mode==="tf"?["True","False"]:shuffle([q.a,...q.w]); state.phase="ask"; state.picked=null; state.feedback=null; state.gone=[];
   render(); window.scrollTo(0,0); readQuestion(prefix,delay);
 }
 
@@ -1604,6 +1961,7 @@ function readQuestion(prefix,delay){
   parts.push(line("turn",{name:p.name}));
   parts.push(q.say||q.q);
   if(state.mode==="mc") parts.push(line("options",{list:orList(state.opts)}));
+  if(state.mode==="tf") parts.push("True or false?");
   Speech.say(parts,delay);
 }
 
@@ -1653,8 +2011,8 @@ function startSuddenDeath(tied,prefix){
 }
 function sdRound(prefix){
   const sd=state.sd; sd.round++; sd.i=0; sd.res={};
-  sd.cat=pick(setup.cats.length>1?setup.cats.filter(c=>c!==sd.cat):setup.cats);
-  sd.mode=pick(setup.types);
+  const cats=pickedCats(); sd.cat=pick(cats.length>1?cats.filter(c=>c!==sd.cat):cats);
+  sd.mode=FIXED_MODE[sd.cat]||pick(setup.types);
   sd.order=state.shuffle?shuffle(sd.alive):sd.alive.slice();
   state.skipped=false;
   state.screen="round"; render(); window.scrollTo(0,0); Sfx.round();
@@ -1744,7 +2102,7 @@ function minutesNote(){const n=setup.players.filter(p=>p.name.trim()).length||1;
   return `About ${Math.max(2,Math.round(n*setup.per*40/60))} minutes with ${n} player${n>1?"s":""}.`;}
 
 /* Setup is an intro screen, then four steps. Settings save as they change, so Back never loses anything. */
-const VERSION="2.5";   // bump with every change, so it's clear which version is on the phone
+const VERSION="2.7";   // bump with every change, so it's clear which version is on the phone
 const STEPS=[["players","Players"],["topics","Topics"],["questions","Questions"],["options","Game options"]];
 function renderSetup(){
   if(!STEPS.some(x=>x[0]===ui.step)) return renderIntro();
@@ -1771,7 +2129,7 @@ function renderIntro(){
 /* Checked before moving on from a step. Returns an error message, or nothing. */
 const STEP_CHECK={
   players:()=>setup.players.some(p=>p.name.trim())?"":"Add at least one player's name.",
-  topics:()=>setup.cats.length?"":"Pick at least one topic.",
+  topics:()=>pickedCats().length?"":"Pick at least one topic.",
   questions:()=>setup.types.length?"":"Pick at least one question type."
 };
 const STEP_HTML={
@@ -1793,7 +2151,8 @@ const STEP_HTML={
   topics:()=>`<section class="panel" aria-labelledby="h-topics">
     <h2 id="h-topics">Topics</h2>
     <p class="note">Each round has one topic, so everyone gets a question on the same thing.</p>
-    <div class="chips">${Object.entries(CATS).map(([k,c])=>`<button class="chip" data-a="cat" data-c="${k}" style="${catVars(k)}" aria-pressed="${setup.cats.includes(k)}"><span aria-hidden="true">${c.icon}</span>${c.name}</button>`).join("")}</div>
+    <div class="chips">${Object.entries(CATS).filter(([k])=>catOn(k)).map(([k,c])=>`<button class="chip" data-a="cat" data-c="${k}" style="${catVars(k)}" aria-pressed="${setup.cats.includes(k)}"><span aria-hidden="true">${c.icon}</span>${c.name}</button>`).join("")}</div>
+    ${catOn("xmas")?`<p class="note">🎄 Christmas is here until 6th January.</p>`:""}
   </section>`,
   questions:()=>`<section class="panel" aria-labelledby="h-types">
     <h2 id="h-types">Question types</h2>
@@ -1886,16 +2245,16 @@ function renderPlay(){
   if(q.svg) pic=`<div class="pic">${q.svg}</div>`;
   else if(q.e) pic=`<div class="emoji" aria-hidden="true">${q.e}</div>`;
   let body="";
-  if(state.mode==="mc"){
+  if(state.mode==="mc"||state.mode==="tf"){
     body=state.opts.map((o,i)=>{
       let cls="",mark="";
       const gone=(state.gone||[]).includes(i);
       if(gone&&state.phase!=="done") cls="gone";
       if(state.phase==="done"){ if(o===q.a){cls="ok";mark="✓";} else if(i===state.picked){cls="no";mark="✗";} else cls="dim"; }
-      return `<button class="opt ${cls}" data-a="opt" data-i="${i}" ${state.phase==="done"||gone?"disabled":""}${gone?` aria-label="${esc(o)}, taken away"`:""}><span class="k">${"ABCD"[i]}</span><span>${esc(o)}</span><span class="m" aria-hidden="true">${mark}</span></button>`;}).join("");
+      return `<button class="opt ${cls}" data-a="opt" data-i="${i}" ${state.phase==="done"||gone?"disabled":""}${gone?` aria-label="${esc(o)}, taken away"`:""}><span class="k">${state.mode==="tf"?o[0]:"ABCD"[i]}</span><span>${esc(o)}</span><span class="m" aria-hidden="true">${mark}</span></button>`;}).join("");
     if(state.phase==="done"){
       const right=state.opts[state.picked]===q.a;
-      body+=`<div class="result ${right?"ok":"no"}" role="status">${esc(state.feedback||(right?"Correct!":`It's ${q.a}.`))}${right?" 🎉":""}</div>
+      body+=`<div class="result ${right?"ok":"no"}" role="status">${esc(state.feedback||(right?"Correct!":`It's ${q.a}.`))}${right?" 🎉":""}</div>${q.note?`<p class="fact">${esc(q.note)}</p>`:""}
         <button class="btn btn-main" data-a="next">${nextLabel()}</button>`;
     }
   } else {
@@ -1946,7 +2305,7 @@ function renderRound(){
     <span class="of">of ${total}</span>
     <div class="dots" aria-hidden="true">${Array.from({length:total},(_,i)=>`<span class="${i+1<r?"done":i+1===r?"now":""}"></span>`).join("")}</div>
     <span class="topic" style="${catVars(cat)}"><span class="i" aria-hidden="true">${CATS[cat].icon}</span>${CATS[cat].name}</span>
-    ${state.mixed?`<span class="kind">${MODE_NAME[roundMode()]} round</span>`:""}
+    ${state.mixed||roundMode()!==setup.types[0]?`<span class="kind">${KIND_NAME[roundMode()]} round</span>`:""}
     <span class="upnext">First up: <span class="a" aria-hidden="true">${first.av}</span> ${esc(first.name)}</span>
   </section>
   ${half?`<h2 class="halfh">Halfway scores</h2>${ranksHTML()}`:""}
@@ -1964,7 +2323,7 @@ function renderSuddenDeath(){
     <div class="vs">${alive.map(p=>`<span><span aria-hidden="true">${p.av}</span> ${esc(p.name)}</span>`).join(`<span class="x">vs</span>`)}</div>
     <p class="sdmsg">${msg}</p>
     <span class="topic" style="${catVars(cat)}"><span class="i" aria-hidden="true">${CATS[cat].icon}</span>${CATS[cat].name}</span>
-    ${setup.types.length>1?`<span class="kind">${MODE_NAME[sd.mode]} round</span>`:""}
+    ${setup.types.length>1||sd.mode!==setup.types[0]?`<span class="kind">${KIND_NAME[sd.mode]} round</span>`:""}
     <span class="upnext">First up: <span class="a" aria-hidden="true">${first.av}</span> ${esc(first.name)}</span>
   </section>
   <button class="btn btn-main" data-a="go">${sd.round===1?"Start sudden death":"Go again"} ▶</button>`;
